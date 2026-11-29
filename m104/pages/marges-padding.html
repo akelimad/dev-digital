@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide des propriétés de Marges et padding CSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        #marg table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #marg th, #marg td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            vertical-align: top;
+        }
+        #marg th {
+            background-color: #eee;
+            text-align: left;
+        }
+        #marg code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+        }
+        #marg pre {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        #marg .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div id="marg">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">HTML</th>
+                <th style="width: 40%;">CSS (Propriété + explication)</th>
+                <th>Résultat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;div class="parent"&gt;&lt;div class="m1"&gt;margin: 20px&lt;/div&gt;&lt;/div&gt;</code></td>
+                <td>
+<pre>.parent { background: #d6eaf8; }
+.m1 {
+  margin: 20px;
+  <span class="comment">/* espace EN DEHORS de la boîte */</span>
+  background: #fff;
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:20px;background:#fff;border:1px solid #aaa;padding:4px;">margin: 20px</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m2"&gt;10px en haut/bas, 30px à gauche/droite&lt;/div&gt;</code></td>
+                <td>
+<pre>.m2 {
+  margin: 10px 30px;
+  <span class="comment">/* haut/bas puis gauche/droite */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:10px 30px;background:#fff;border:1px solid #aaa;padding:4px;">10px / 30px</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m3"&gt;Quatre valeurs&lt;/div&gt;</code></td>
+                <td>
+<pre>.m3 {
+  margin: 10px 20px 30px 40px;
+  <span class="comment">/* haut droite bas gauche
+     (dans le sens des aiguilles) */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:10px 20px 30px 40px;background:#fff;border:1px solid #aaa;padding:4px;">10 20 30 40</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m4"&gt;Bloc centré&lt;/div&gt;</code></td>
+                <td>
+<pre>.m4 {
+  width: 150px;
+  margin: 0 auto;
+  <span class="comment">/* auto = centre le bloc
+     (width obligatoire) */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:6px;"><div style="width:150px;margin:0 auto;background:#3498db;color:#fff;padding:4px;text-align:center;">Bloc centré</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="m5"&gt;Marge en haut et en bas&lt;/p&gt;</code></td>
+                <td>
+<pre>.m5 {
+  margin-top: 25px;
+  margin-bottom: 5px;
+  <span class="comment">/* margin-left, margin-right
+     existent aussi */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><p style="margin-top:25px;margin-bottom:5px;background:#fff;border:1px solid #aaa;padding:4px;">Marge en haut et en bas</p></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p1"&gt;padding: 20px&lt;/div&gt;</code></td>
+                <td>
+<pre>.p1 {
+  padding: 20px;
+  <span class="comment">/* espace DEDANS, entre le
+     contenu et la bordure */</span>
+  background: #fdebd0;
+}</pre>
+                </td>
+                <td><div style="padding:20px;background:#fdebd0;border:1px solid #e67e22;">padding: 20px</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p2"&gt;padding: 10px 30px&lt;/div&gt;</code></td>
+                <td>
+<pre>.p2 {
+  padding: 10px 30px;
+  <span class="comment">/* haut/bas puis gauche/droite */</span>
+  background: #fdebd0;
+}</pre>
+                </td>
+                <td><div style="padding:10px 30px;background:#fdebd0;border:1px solid #e67e22;">padding: 10px 30px</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p3"&gt;Padding à gauche&lt;/div&gt;</code></td>
+                <td>
+<pre>.p3 {
+  padding-left: 40px;
+  <span class="comment">/* padding-top, -right, -bottom
+     existent aussi */</span>
+  background: #d5f5e3;
+}</pre>
+                </td>
+                <td><div style="padding-left:40px;background:#d5f5e3;border:1px solid #27ae60;">Padding à gauche</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p4"&gt;box-sizing&lt;/div&gt;</code></td>
+                <td>
+<pre>.p4 {
+  width: 200px;
+  padding: 20px;
+  border: 2px solid #333;
+  box-sizing: border-box;
+  <span class="comment">/* width inclut padding
+     et bordure */</span>
+}</pre>
+                </td>
+                <td><div style="width:200px;padding:20px;border:2px solid #333;box-sizing:border-box;background:#fff;">box-sizing: border-box</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="recap"&gt;Rappel&lt;/div&gt;</code></td>
+                <td>
+<pre>.recap {
+  margin: 16px;   <span class="comment">/* dehors */</span>
+  padding: 16px;  <span class="comment">/* dedans */</span>
+  border: 2px solid #3498db;
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:16px;padding:16px;border:2px solid #3498db;background:#fff;">Rappel : marge dehors, padding dedans</div></div></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

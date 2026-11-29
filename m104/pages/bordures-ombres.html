@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide des propriétés de Bordures et ombres CSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        #bord table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #bord th, #bord td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            vertical-align: top;
+        }
+        #bord th {
+            background-color: #eee;
+            text-align: left;
+        }
+        #bord code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+        }
+        #bord pre {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        #bord .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div id="bord">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">HTML</th>
+                <th style="width: 40%;">CSS (Propriété + explication)</th>
+                <th>Résultat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;div class="b1"&gt;Bordure simple&lt;/div&gt;</code></td>
+                <td>
+<pre>.b1 {
+  border: 2px solid #3498db;
+  <span class="comment">/* largeur style couleur */</span>
+}</pre>
+                </td>
+                <td><div style="border:2px solid #3498db;padding:8px;background:#fff;">Bordure simple</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b2"&gt;Bordure en pointillés&lt;/div&gt;</code></td>
+                <td>
+<pre>.b2 {
+  border: 3px dashed #e67e22;
+  <span class="comment">/* solid, dashed, dotted, double, none */</span>
+}</pre>
+                </td>
+                <td><div style="border:3px dashed #e67e22;padding:8px;background:#fff;">Bordure en pointillés</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b3"&gt;Bordures sur certains côtés&lt;/div&gt;</code></td>
+                <td>
+<pre>.b3 {
+  border-left: 6px solid #27ae60;
+  border-bottom: 2px dotted #888;
+  <span class="comment">/* top, right, bottom, left */</span>
+}</pre>
+                </td>
+                <td><div style="border-left:6px solid #27ae60;border-bottom:2px dotted #888;padding:8px;background:#fff;">Bordures sur certains côtés</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b4"&gt;Coins arrondis&lt;/div&gt;</code></td>
+                <td>
+<pre>.b4 {
+  border: 2px solid #8e44ad;
+  border-radius: 12px;
+}</pre>
+                </td>
+                <td><div style="border:2px solid #8e44ad;border-radius:12px;padding:8px;background:#fff;">Coins arrondis</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b5"&gt;A&lt;/div&gt;</code></td>
+                <td>
+<pre>.b5 {
+  width: 80px; height: 80px;
+  border: 2px solid #2980b9;
+  border-radius: 50%;
+  <span class="comment">/* 50% = un cercle */</span>
+}</pre>
+                </td>
+                <td><div style="width:80px;height:80px;border:2px solid #2980b9;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;">A</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;button class="b6"&gt;Focus&lt;/button&gt;</code></td>
+                <td>
+<pre>.b6:focus {
+  outline: 3px solid #e74c3c;
+  <span class="comment">/* contour hors de la boîte,
+     ne décale pas le contenu */</span>
+}</pre>
+                </td>
+                <td><button style="outline:3px solid #e74c3c;outline-offset:2px;padding:6px 12px;">Focus</button></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b7"&gt;Ombre portée&lt;/div&gt;</code></td>
+                <td>
+<pre>.b7 {
+  box-shadow: 6px 6px 10px rgba(0,0,0,.35);
+  <span class="comment">/* x y flou couleur */</span>
+}</pre>
+                </td>
+                <td><div style="box-shadow:6px 6px 10px rgba(0,0,0,.35);padding:10px;background:#fff;">Ombre portée</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b8"&gt;Ombres multiples&lt;/div&gt;</code></td>
+                <td>
+<pre>.b8 {
+  box-shadow: 0 0 12px #3498db,
+              inset 0 0 10px #f1c40f;
+  <span class="comment">/* halo + ombre intérieure */</span>
+}</pre>
+                </td>
+                <td><div style="box-shadow:0 0 12px #3498db, inset 0 0 10px #f1c40f;padding:10px;background:#fff;">Ombres multiples</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;table class="b9"&gt;…&lt;/table&gt;</code></td>
+                <td>
+<pre>.b9 { border-collapse: collapse; }
+.b9 th, .b9 td {
+  border: 1px solid #888;
+  padding: 6px 10px;
+}</pre>
+                </td>
+                <td>
+                    <table style="border-collapse:collapse;background:#fff;">
+                        <tr><th style="border:1px solid #888;padding:6px 10px;">Nom</th><th style="border:1px solid #888;padding:6px 10px;">Ville</th></tr>
+                        <tr><td style="border:1px solid #888;padding:6px 10px;">Sara</td><td style="border:1px solid #888;padding:6px 10px;">Rabat</td></tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

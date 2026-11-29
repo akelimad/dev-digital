@@ -212,6 +212,529 @@ build:v=>({css:v.s+'{background:yellow;outline:2px solid red}',html:'<section>\n
 build:v=>({css:v.s+'{background:'+v.c+';color:#fff;outline:3px solid '+v.c+'}',html:'<a href="#">Un lien</a>\n<button>Un bouton</button>\n<input type="text" placeholder="Clique ici">\n<input type="checkbox"> case\n<input value="désactivé" disabled>\n<ul>\n  <li>Un</li>\n  <li class="x">Deux</li>\n  <li>Trois</li>\n</ul>'})}},
 {t:':nth-child : cibler par position',r:'li:nth-child(n) cible le n-ième enfant. On peut écrire un nombre, odd (impairs), even (pairs) ou une formule (2n, 3n+1).',u:'Très utilisé pour les lignes de tableau « zébrées » : tr:nth-child(even).',n:1,c:'',L:{controls:[{k:'n',label:'nth-child(',type:'text',v:'odd',opts:['odd','even','3','2n','3n+1','-n+3']}],
 build:v=>({css:'li:nth-child('+v.n+'){background:blue;color:#fff}',html:'<ul>\n'+[1,2,3,4,5,6,7,8].map(i=>'  <li>Élément '+i+'</li>').join('\n')+'\n</ul>'})}}]},
+{id:'ty',t:'9.11 Typographie',l:'Table pédagogique des propriétés de texte CSS : pour chaque propriété, le HTML, le CSS et le résultat.',items:[],html:`<style>
+#typo{font-family:Arial,sans-serif;padding:20px;background-color:#f9f9f9}
+#typo table{width:100%;border-collapse:collapse;background-color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+#typo th,#typo td{border:1px solid #ddd;padding:15px;vertical-align:top}
+#typo th{background-color:#eee;text-align:left}
+#typo code{background-color:#f4f4f4;padding:2px 5px;border-radius:3px;font-family:"Courier New",Courier,monospace;font-size:.9em}
+#typo pre{margin:0;font-family:"Courier New",Courier,monospace;font-size:.9em;color:#2c3e50}
+#typo .comment{color:#888;font-style:italic}
+#typo .lineheight p:first-child{line-height:40px}
+</style>
+<div id="typo">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">HTML</th>
+                <th style="width: 40%;">CSS (Propriété + explication)</th>
+                <th>Résultat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;p class="fsize"&gt;Texte en grande taille&lt;/p&gt;</code></td>
+                <td>
+        <pre>.fsize {
+    font-size: 48px;
+    <span class="comment">/* 16px, 30px, .... */</span>
+}</pre>
+                </td>
+                <td>
+                    <p style="font-size:48px; margin:0;">Texte en grande taille</p>
+                </td>
+            </tr>
+            <tr>
+                <td><code>&lt;p class="fs"&gt;Texte italique&lt;/p&gt;</code></td>
+                <td>
+<pre>.fs {
+  font-style: italic;
+  <span class="comment">/* normal, italic, oblique */</span>
+}</pre>
+                </td>
+                <td><p style="font-style:italic; margin:0;">Texte italique</p></td>
+            </tr>
+            <tr>
+                <td><code>&lt;p class="fv"&gt;Petites capitales&lt;/p&gt;</code></td>
+                <td>
+<pre>.fv {
+  font-variant: small-caps;
+  <span class="comment">/* normal, small-caps */</span>
+}</pre>
+                </td>
+                <td><p style="font-variant:small-caps; margin:0;">Petites capitales</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="fw"&gt;Texte en gras&lt;/p&gt;</code></td>
+                <td>
+<pre>.fw {
+  font-weight: bold;
+  <span class="comment">/* 100-900, bold, lighter */</span>
+}</pre>
+                </td>
+                <td><p style="font-weight:bold; margin:0;">Texte en gras</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="ws"&gt;Texte   avec    espaces&lt;/p&gt;</code></td>
+                <td>
+<pre>.ws {
+  white-space: pre-wrap;
+  <span class="comment">/* pre, nowrap, pre-wrap */</span>
+}</pre>
+                </td>
+                <td><p style="white-space:pre-wrap; margin:0;">Texte       avec    espaces <br> Lorem ipsum dolor sit amet consectetur. Lorem, ipsum dolor. Lorem ipsum dolor sit amet consectetur adipisicin. </p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="wsp"&gt;Espace entre mots&lt;/p&gt;</code></td>
+                <td>
+<pre>.wsp {
+  word-spacing: 15px;
+}</pre>
+                </td>
+                <td><p style="word-spacing:15px; margin:0;">Espace entre mots</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="lsp"&gt;Espacement lettres&lt;/p&gt;</code></td>
+                <td>
+<pre>.lsp {
+  letter-spacing: 5px;
+}</pre>
+                </td>
+                <td><p style="letter-spacing:5px; margin:0;">Espacement lettres</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="td"&gt;Texte souligné&lt;/p&gt;</code></td>
+                <td>
+<pre>.td {
+  text-decoration: underline;
+  <span class="comment">/* none, overline, line-through */</span>
+}</pre>
+                </td>
+                <td><p style="text-decoration:underline; margin:0;">Texte souligné</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="tt"&gt;texte avec la casse changée&lt;/p&gt;</code></td>
+                <td>
+<pre>.tt {
+  text-transform: uppercase;
+  <span class="comment">/* uppercase, lowercase, capitalize */</span>
+}</pre>
+                </td>
+                <td><p style="text-transform:uppercase; margin:0;">texte avec la casse changée</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="ta"&gt;Texte centré&lt;/p&gt;</code></td>
+                <td>
+<pre>.ta {
+  text-align: center;
+  <span class="comment">/* left, center, right, justify */</span>
+}</pre>
+                </td>
+                <td><p style="text-align:center; margin:0;">Texte centré</p></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="ti"&gt;Première ligne...&lt;/p&gt;</code></td>
+                <td>
+<pre>.ti {
+  text-indent: 40px;
+}</pre>
+                </td>
+                <td><p style="text-indent:40px; margin:0;">Première ligne indentée Lorem ipsum dolor sit amet consectetur adipisicing elit.</p></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <code>
+                        &lt;div class="lineheight">
+                            &lt;p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius odit sequi
+                                excepturi minus earum &lt;/p>
+                        
+                            &lt;p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis
+                                quibusdam non ipsa eaque. Vitae, beatae accusantium. Aliquid incidunt
+                                molestiae assossimus,
+                                impedit.&lt;/p>
+                        </div>
+                    </code>
+                </td>
+                <td>
+<pre>
+.lineheight p:first-child {
+    line-height: 20px;
+}</pre>
+                </td>
+                <td>
+                    <div class="lineheight">
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius odit sequi
+                            excepturi minus earum </p>
+                        
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perferendis
+                            quibusdam non ipsa eaque. Vitae, beatae accusantium. Aliquid incidunt
+                            molestiae assossimus,
+                            impedit.</p>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;span class="va"&gt;Aligné milieu&lt;/span&gt;</code></td>
+                <td>
+<pre>.va {
+  vertical-align: middle;
+  <span class="comment">/* top, middle, bottom, baseline */</span>
+}</pre>
+                </td>
+                <td>
+                    <div style="height:40px; line-height: 40px; border:1px solid #ccc; display: inline-block; background:#fff;">
+                        <span style="vertical-align:middle; display:inline-block; line-height:18px;">Aligné milieu</span>
+                    </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>`},{id:'bd',t:'9.12 Bordures et ombres',l:'Table pédagogique des propriétés CSS des bordures et des ombres : pour chaque propriété, le HTML, le CSS et le résultat.',items:[],html:`<style>
+        #bord table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #bord th, #bord td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            vertical-align: top;
+        }
+        #bord th {
+            background-color: #eee;
+            text-align: left;
+        }
+        #bord code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+        }
+        #bord pre {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        #bord .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div id="bord">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">HTML</th>
+                <th style="width: 40%;">CSS (Propriété + explication)</th>
+                <th>Résultat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;div class="b1"&gt;Bordure simple&lt;/div&gt;</code></td>
+                <td>
+<pre>.b1 {
+  border: 2px solid #3498db;
+  <span class="comment">/* largeur style couleur */</span>
+}</pre>
+                </td>
+                <td><div style="border:2px solid #3498db;padding:8px;background:#fff;">Bordure simple</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b2"&gt;Bordure en pointillés&lt;/div&gt;</code></td>
+                <td>
+<pre>.b2 {
+  border: 3px dashed #e67e22;
+  <span class="comment">/* solid, dashed, dotted, double, none */</span>
+}</pre>
+                </td>
+                <td><div style="border:3px dashed #e67e22;padding:8px;background:#fff;">Bordure en pointillés</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b3"&gt;Bordures sur certains côtés&lt;/div&gt;</code></td>
+                <td>
+<pre>.b3 {
+  border-left: 6px solid #27ae60;
+  border-bottom: 2px dotted #888;
+  <span class="comment">/* top, right, bottom, left */</span>
+}</pre>
+                </td>
+                <td><div style="border-left:6px solid #27ae60;border-bottom:2px dotted #888;padding:8px;background:#fff;">Bordures sur certains côtés</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b4"&gt;Coins arrondis&lt;/div&gt;</code></td>
+                <td>
+<pre>.b4 {
+  border: 2px solid #8e44ad;
+  border-radius: 12px;
+}</pre>
+                </td>
+                <td><div style="border:2px solid #8e44ad;border-radius:12px;padding:8px;background:#fff;">Coins arrondis</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b5"&gt;A&lt;/div&gt;</code></td>
+                <td>
+<pre>.b5 {
+  width: 80px; height: 80px;
+  border: 2px solid #2980b9;
+  border-radius: 50%;
+  <span class="comment">/* 50% = un cercle */</span>
+}</pre>
+                </td>
+                <td><div style="width:80px;height:80px;border:2px solid #2980b9;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;">A</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;button class="b6"&gt;Focus&lt;/button&gt;</code></td>
+                <td>
+<pre>.b6:focus {
+  outline: 3px solid #e74c3c;
+  <span class="comment">/* contour hors de la boîte,
+     ne décale pas le contenu */</span>
+}</pre>
+                </td>
+                <td><button style="outline:3px solid #e74c3c;outline-offset:2px;padding:6px 12px;">Focus</button></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b7"&gt;Ombre portée&lt;/div&gt;</code></td>
+                <td>
+<pre>.b7 {
+  box-shadow: 6px 6px 10px rgba(0,0,0,.35);
+  <span class="comment">/* x y flou couleur */</span>
+}</pre>
+                </td>
+                <td><div style="box-shadow:6px 6px 10px rgba(0,0,0,.35);padding:10px;background:#fff;">Ombre portée</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="b8"&gt;Ombres multiples&lt;/div&gt;</code></td>
+                <td>
+<pre>.b8 {
+  box-shadow: 0 0 12px #3498db,
+              inset 0 0 10px #f1c40f;
+  <span class="comment">/* halo + ombre intérieure */</span>
+}</pre>
+                </td>
+                <td><div style="box-shadow:0 0 12px #3498db, inset 0 0 10px #f1c40f;padding:10px;background:#fff;">Ombres multiples</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;table class="b9"&gt;…&lt;/table&gt;</code></td>
+                <td>
+<pre>.b9 { border-collapse: collapse; }
+.b9 th, .b9 td {
+  border: 1px solid #888;
+  padding: 6px 10px;
+}</pre>
+                </td>
+                <td>
+                    <table style="border-collapse:collapse;background:#fff;">
+                        <tr><th style="border:1px solid #888;padding:6px 10px;">Nom</th><th style="border:1px solid #888;padding:6px 10px;">Ville</th></tr>
+                        <tr><td style="border:1px solid #888;padding:6px 10px;">Sara</td><td style="border:1px solid #888;padding:6px 10px;">Rabat</td></tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>`},
+{id:'mp',t:'9.13 Marges et padding',l:'Table pédagogique des espacements CSS : margin (espace dehors) et padding (espace dedans), avec le HTML, le CSS et le résultat.',items:[],html:`<style>
+        #marg table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #marg th, #marg td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            vertical-align: top;
+        }
+        #marg th {
+            background-color: #eee;
+            text-align: left;
+        }
+        #marg code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+        }
+        #marg pre {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        #marg .comment {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div id="marg">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">HTML</th>
+                <th style="width: 40%;">CSS (Propriété + explication)</th>
+                <th>Résultat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&lt;div class="parent"&gt;&lt;div class="m1"&gt;margin: 20px&lt;/div&gt;&lt;/div&gt;</code></td>
+                <td>
+<pre>.parent { background: #d6eaf8; }
+.m1 {
+  margin: 20px;
+  <span class="comment">/* espace EN DEHORS de la boîte */</span>
+  background: #fff;
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:20px;background:#fff;border:1px solid #aaa;padding:4px;">margin: 20px</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m2"&gt;10px en haut/bas, 30px à gauche/droite&lt;/div&gt;</code></td>
+                <td>
+<pre>.m2 {
+  margin: 10px 30px;
+  <span class="comment">/* haut/bas puis gauche/droite */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:10px 30px;background:#fff;border:1px solid #aaa;padding:4px;">10px / 30px</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m3"&gt;Quatre valeurs&lt;/div&gt;</code></td>
+                <td>
+<pre>.m3 {
+  margin: 10px 20px 30px 40px;
+  <span class="comment">/* haut droite bas gauche
+     (dans le sens des aiguilles) */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:10px 20px 30px 40px;background:#fff;border:1px solid #aaa;padding:4px;">10 20 30 40</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="m4"&gt;Bloc centré&lt;/div&gt;</code></td>
+                <td>
+<pre>.m4 {
+  width: 150px;
+  margin: 0 auto;
+  <span class="comment">/* auto = centre le bloc
+     (width obligatoire) */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:6px;"><div style="width:150px;margin:0 auto;background:#3498db;color:#fff;padding:4px;text-align:center;">Bloc centré</div></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;p class="m5"&gt;Marge en haut et en bas&lt;/p&gt;</code></td>
+                <td>
+<pre>.m5 {
+  margin-top: 25px;
+  margin-bottom: 5px;
+  <span class="comment">/* margin-left, margin-right
+     existent aussi */</span>
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><p style="margin-top:25px;margin-bottom:5px;background:#fff;border:1px solid #aaa;padding:4px;">Marge en haut et en bas</p></div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p1"&gt;padding: 20px&lt;/div&gt;</code></td>
+                <td>
+<pre>.p1 {
+  padding: 20px;
+  <span class="comment">/* espace DEDANS, entre le
+     contenu et la bordure */</span>
+  background: #fdebd0;
+}</pre>
+                </td>
+                <td><div style="padding:20px;background:#fdebd0;border:1px solid #e67e22;">padding: 20px</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p2"&gt;padding: 10px 30px&lt;/div&gt;</code></td>
+                <td>
+<pre>.p2 {
+  padding: 10px 30px;
+  <span class="comment">/* haut/bas puis gauche/droite */</span>
+  background: #fdebd0;
+}</pre>
+                </td>
+                <td><div style="padding:10px 30px;background:#fdebd0;border:1px solid #e67e22;">padding: 10px 30px</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p3"&gt;Padding à gauche&lt;/div&gt;</code></td>
+                <td>
+<pre>.p3 {
+  padding-left: 40px;
+  <span class="comment">/* padding-top, -right, -bottom
+     existent aussi */</span>
+  background: #d5f5e3;
+}</pre>
+                </td>
+                <td><div style="padding-left:40px;background:#d5f5e3;border:1px solid #27ae60;">Padding à gauche</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="p4"&gt;box-sizing&lt;/div&gt;</code></td>
+                <td>
+<pre>.p4 {
+  width: 200px;
+  padding: 20px;
+  border: 2px solid #333;
+  box-sizing: border-box;
+  <span class="comment">/* width inclut padding
+     et bordure */</span>
+}</pre>
+                </td>
+                <td><div style="width:200px;padding:20px;border:2px solid #333;box-sizing:border-box;background:#fff;">box-sizing: border-box</div></td>
+            </tr>
+
+            <tr>
+                <td><code>&lt;div class="recap"&gt;Rappel&lt;/div&gt;</code></td>
+                <td>
+<pre>.recap {
+  margin: 16px;   <span class="comment">/* dehors */</span>
+  padding: 16px;  <span class="comment">/* dedans */</span>
+  border: 2px solid #3498db;
+}</pre>
+                </td>
+                <td><div style="background:#d6eaf8;padding:1px;"><div style="margin:16px;padding:16px;border:2px solid #3498db;background:#fff;">Rappel : marge dehors, padding dedans</div></div></td>
+            </tr>
+        </tbody>
+    </table>
+</div>`},
 {id:'po',t:'10. Positionnement',l:'Disposer les éléments dans la page.',items:[
 {t:'display: flex (Flexbox)',r:'Aligne les éléments sur une ligne ou une colonne, avec espacement et alignement simples.',u:'Menus, cartes côte à côte, centrage. Remplace les anciens float et tableaux de mise en page.',c:`<style>
 .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -356,11 +879,12 @@ function edW(code){const w=document.createElement('div'),t=document.createElemen
  const a=document.createElement('div');a.className='res';a.textContent='Code modifiable : tape directement dedans';
  const rl=document.createElement('div');rl.className='res';rl.textContent='Résultat en direct';
  w.append(a,t,b,rl,f);return w}
-const PG={"c1": "presentation", "c2": "integration", "c3": "couleurs", "c4": "unites-mesure", "c5": "positions", "c6": "fonts", "c7": "selecteurs-simples", "c8": "selecteurs-complexes", "c9": "pseudo-classes"};
+const PG={"c1": "presentation", "c2": "integration", "c3": "couleurs", "c4": "unites-mesure", "c5": "positions", "c6": "fonts", "ty": "typographie", "bd": "bordures-ombres", "mp": "marges-padding"};
 function itemEl(i){const it=document.createElement('div');it.className='it';it.innerHTML='<h3>'+esc(i.t)+'<\/h3><p><b>À quoi ça sert :<\/b> '+esc(i.r)+'<\/p>'+(i.u?'<p><b>En pratique :<\/b> '+esc(i.u)+'<\/p>':'');
   if(i.L)it.appendChild(liveW(i.L));else if(i.E)it.appendChild(edW(i.E));else if(i.c!=='')it.appendChild(cb(i.c));if(i.w)it.insertAdjacentHTML('beforeend','<div class="note">'+i.w+'<\/div>');if(i.x){it.insertAdjacentHTML('beforeend','<div class="res">Explication ligne par ligne<\/div>');const t=document.createElement('table');t.className='ob';t.innerHTML='<tr><th>'+(i.xh?i.xh[0]:'Ligne')+'<\/th><th>'+(i.xh?i.xh[1]:'Rôle')+'<\/th><\/tr>'+i.x.map(r=>'<tr><td><code>'+esc(r[0])+'<\/code><\/td><td>'+esc(r[1])+'<\/td><\/tr>').join('');it.appendChild(t)}if(i.n===4)it.insertAdjacentHTML('beforeend','<div class="note">Le résultat s’affiche quand tu ouvres ce fichier index.html depuis ton dossier de travail, avec les dossiers images/ et data/ à côté (voir « Où ranger les fichiers ? »). Sur la version en ligne ces fichiers n’existent pas : l’exemple y apparaît vide.<\/div>');if(!i.n||i.n===4){it.insertAdjacentHTML('beforeend','<div class="res">Résultat<\/div>');it.appendChild(i.d?direct(i.c):res(i.c))}return it}
 
 function page(id){const s=D.find(x=>x.id===id),app=document.getElementById('app');
  app.innerHTML='<h2 class="s"></h2><p class="lead"></p>';app.querySelector('h2').textContent=s.t;app.querySelector('.lead').textContent=s.l;
+ if(s.html)app.insertAdjacentHTML('beforeend',s.html);
  s.items.forEach(i=>app.appendChild(itemEl(i)));
  document.getElementById('pn').innerHTML='<a href="../index.html#'+id+'">← Cours</a>'+D.filter(x=>PG[x.id]).map(x=>'<a href="'+PG[x.id]+'.html"'+(x.id===id?' class="on"':'')+'>'+x.t+'<\/a>').join('')}
