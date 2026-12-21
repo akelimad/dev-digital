@@ -6,23 +6,30 @@
 <title>M104 – Sites web statiques</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#15203b;--mut:#5b6784;--line:#dde3ee;--acc:#0b6e6e;--side:#101a33;--sidei:#b9c4de;
+:root{--bg:#f4f6fa;--card:#fff;--ink:#15203b;--mut:#5b6784;--line:#dde3ee;--acc:#0b6e6e;--side:#101a33;--sidei:#b9c4de;--shadow:0 1px 3px rgba(16,26,51,.06),0 6px 18px rgba(16,26,51,.05);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1224;--card:#141c34;--ink:#e6ebf7;--mut:#93a0c0;--line:#243052;--acc:#3fc1b5;--side:#080d1c}}
 :root[data-theme="dark"]{--bg:#0c1224;--card:#141c34;--ink:#e6ebf7;--mut:#93a0c0;--line:#243052;--acc:#3fc1b5;--side:#080d1c}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-nav{position:fixed;top:0;left:0;bottom:0;width:272px;background:var(--side);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 24px;z-index:5;transition:transform .2s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;bottom:0;width:272px;background:var(--side);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 24px;z-index:5;transition:transform .2s;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+nav::-webkit-scrollbar{width:8px}nav::-webkit-scrollbar-thumb{background:#ffffff26;border-radius:4px}
 nav h2{color:#fff;font-size:15px;margin:0 52px 14px 8px;line-height:1.3;min-height:36px}
-nav a{display:block;color:var(--sidei);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:14px}
+nav a{display:block;color:var(--sidei);text-decoration:none;padding:7px 10px;border-radius:6px;font-size:14px;transition:background .15s,color .15s}
 nav a:hover{background:#ffffff14}nav a.on{background:var(--acc);color:#fff}
-main{margin-left:272px;max-width:900px;padding:28px 28px 80px;transition:margin .2s}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.thm{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:14px 0 0;padding:8px 10px;border:1px solid #ffffff26;border-radius:6px;background:#ffffff10;color:var(--sidei);font:inherit;font-size:13px;cursor:pointer;transition:background .15s,color .15s}
+.thm:hover{background:#ffffff1f;color:#fff}
+main{margin-left:272px;width:calc(100% - 272px);max-width:none;padding:28px 28px 80px;transition:margin .2s}
 body.collapsed nav{transform:translateX(-100%)}body.collapsed main{margin:0;max-width:none;width:100%;padding:60px 32px 80px}
 #bm{display:block;font-size:20px;line-height:1;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:6;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}
 h1{font-size:30px;margin:0 0 6px}h2.s{font-size:24px;margin:0 0 6px;padding-top:8px}
 .lead{color:var(--mut);margin:0 0 20px}
-section{display:none}section.show{display:block}
-.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 18px}
+section{display:none}section.show{display:block;width:100%;overflow-x:auto;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.table-scroll{width:100%;overflow-x:auto}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px;box-shadow:var(--shadow)}
 .it h3{margin:0 0 8px;font:500 18px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;color:var(--acc)}
 .it p{margin:4px 0}.it b{font-weight:600}
 .cb{position:relative;margin:10px 0}
@@ -34,12 +41,12 @@ iframe{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff
 .note{background:#0b6e6e18;border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px;margin:10px 0;font-size:14.5px}
 table.ob{width:100%;border-collapse:collapse;font-size:14.5px;display:block;overflow-x:auto}.ob th,.ob td{border:1px solid var(--line);padding:7px 10px;text-align:left}.ob code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-size:13px}
 a.pop{display:inline-block;margin:0 0 14px;font-size:13px;color:var(--acc)}
-@media (max-width:860px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin-left:0;padding:60px 16px 60px}nav.open~#bm{left:224px}}
+@media (max-width:860px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin-left:0;width:100%;padding:60px 16px 60px}nav.open~#bm{left:224px}}
 @media (min-width:861px){body:not(.collapsed) #bm{left:224px}}
 </style>
 </head>
 <body>
-<nav><h2>M104 · Développer des sites web statiques</h2><div id="menu"></div></nav>
+<nav><h2>M104 · Développer des sites web statiques</h2><div id="menu"></div><button type="button" class="thm" id="thm">🌙 Mode sombre</button></nav>
 <button id="bm" aria-label="Afficher / masquer le menu" title="Menu" onclick="if(innerWidth<=860)document.querySelector('nav').classList.toggle('open');else document.body.classList.toggle('collapsed')">&#8801;</button>
 <main id="app"></main>
 <script>
@@ -249,7 +256,7 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
 #typo .comment{color:#888;font-style:italic}
 #typo .lineheight p:first-child{line-height:40px}
 </style>
-<div id="typo">
+<div id="typo"><div class="table-scroll">
     <table>
         <thead>
             <tr>
@@ -427,7 +434,7 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
 
         </tbody>
     </table>
-</div>`},{id:'bd',t:'9.12 Bordures et ombres',l:'Table pédagogique des propriétés CSS des bordures et des ombres : pour chaque propriété, le HTML, le CSS et le résultat.',items:[],html:`<style>
+</div></div>`},{id:'bd',t:'9.12 Bordures et ombres',l:'Table pédagogique des propriétés CSS des bordures et des ombres : pour chaque propriété, le HTML, le CSS et le résultat.',items:[],html:`<style>
         #bord table {
             width: 100%;
             border-collapse: collapse;
@@ -464,7 +471,7 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
 </head>
 <body>
 
-<div id="bord">
+<div id="bord"><div class="table-scroll">
     <table>
         <thead>
             <tr>
@@ -585,10 +592,11 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
             </tr>
         </tbody>
     </table>
-</div>`},
+</div></div>`},
 {id:'mp',t:'9.13 Marges et padding',l:'Table pédagogique des espacements CSS : margin (espace dehors) et padding (espace dedans), avec le HTML, le CSS et le résultat.',items:[],html:`<style>
         #marg table {
             width: 100%;
+            max-width: 100%;
             border-collapse: collapse;
             background-color: #fff;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -623,7 +631,7 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
 </head>
 <body>
 
-<div id="marg">
+<div id="marg"><div class="table-scroll">
     <table>
         <thead>
             <tr>
@@ -761,7 +769,85 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
             </tr>
         </tbody>
     </table>
-</div>`},
+</div></div>`},
+{id:'ic',t:'9.14 Images',l:'Styliser une image avec CSS : width et height contrôlent ses dimensions, max-width l’adapte à l’écran, opacity règle sa transparence et filter ajoute des effets visuels.',items:[],html:`<style>
+#imgcss{font-family:Arial,sans-serif}
+#imgcss table{width:100%;max-width:100%;border-collapse:collapse;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.1);table-layout:fixed}
+#imgcss th,#imgcss td{border:1px solid #ddd;padding:12px;vertical-align:top;overflow-wrap:anywhere}
+#imgcss th{background:#eee;text-align:left}
+#imgcss pre{margin:0;white-space:pre-wrap;font:13px/1.45 "Courier New",monospace;color:#2c3e50}
+#imgcss code{font:12px/1.4 "Courier New",monospace;overflow-wrap:anywhere}
+#imgcss .taille{display:block;width:220px;height:140px;object-fit:cover}
+#imgcss .cadre{width:220px;max-width:100%;border:1px dashed #888}
+#imgcss .responsive{display:block;max-width:100%;height:auto}
+#imgcss .fond{display:inline-block;background:#0b6e6e;padding:10px}
+#imgcss .transparent{display:block;width:220px;height:140px;object-fit:cover;opacity:.45}
+#imgcss .effets{display:flex;flex-wrap:wrap;gap:12px}
+#imgcss .effets img{width:150px;height:110px;object-fit:cover}
+#imgcss .flou{filter:blur(2px)}
+#imgcss .saturee{filter:saturate(180%)}
+#imgcss .gris{filter:grayscale(100%)}
+@media(max-width:700px){#imgcss th,#imgcss td{padding:7px;font-size:13px}#imgcss pre,#imgcss code{font-size:11px}}
+</style>
+<div id="imgcss"><div class="table-scroll">
+<table>
+<thead><tr><th style="width:24%">HTML</th><th style="width:38%">CSS</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr>
+<td><pre>&lt;img class="taille" src="images/workplaceg.png" alt="Équipe en visioconférence"&gt;</pre></td>
+<td><pre>.taille {
+ width: 220px;
+ height: 140px;
+ object-fit: cover;
+}</pre></td>
+<td><img class="taille" src="images/workplaceg.png" alt="Équipe en visioconférence"></td>
+</tr>
+<tr>
+<td><pre>&lt;div class="cadre"&gt;
+ &lt;img class="responsive" src="images/workplaceg.png" alt="Équipe en visioconférence"&gt;
+&lt;/div&gt;</pre></td>
+<td><pre>.cadre { width: 220px; }
+.responsive {
+ max-width: 100%;
+ height: auto;
+}</pre><p>Dans un cadre plus étroit que l’image, elle rétrécit sans déformation.</p></td>
+<td><div class="cadre"><img class="responsive" src="images/workplaceg.png" alt="Équipe en visioconférence"></div></td>
+</tr>
+<tr>
+<td><pre>&lt;img class="transparent" src="images/workplaceg.png" alt="Équipe en visioconférence"&gt;</pre></td>
+<td><pre>.transparent {
+ width: 220px;
+ height: 140px;
+ object-fit: cover;
+ opacity: 0.45;
+}</pre><p>0 = invisible, 1 = opaque.</p></td>
+<td><span class="fond"><img class="transparent" src="images/workplaceg.png" alt="Équipe en visioconférence"></span></td>
+</tr>
+<tr>
+<td><pre>&lt;div class="effets"&gt;
+ &lt;img class="flou" src="images/workplaceg.png" alt="Image floutée"&gt;
+ &lt;img class="saturee" src="images/workplaceg.png" alt="Image saturée"&gt;
+ &lt;img class="gris" src="images/workplaceg.png" alt="Image en niveaux de gris"&gt;
+&lt;/div&gt;</pre></td>
+<td><pre>.effets img {
+ width: 150px;
+ height: 110px;
+ object-fit: cover;
+}
+.flou {
+ filter: blur(2px);
+}
+.saturee {
+ filter: saturate(180%);
+}
+.gris {
+ filter: grayscale(100%);
+}</pre></td>
+<td><div class="effets"><img class="flou" src="images/workplaceg.png" alt="Image avec un flou de 2 pixels"><img class="saturee" src="images/workplaceg.png" alt="Image à la saturation renforcée"><img class="gris" src="images/workplaceg.png" alt="Image en niveaux de gris"></div></td>
+</tr>
+</tbody>
+</table>
+</div></div>`},
 {id:'po',t:'10. Positionnement',l:'Disposer les éléments dans la page.',items:[
 {t:'display: flex (Flexbox)',r:'Aligne les éléments sur une ligne ou une colonne, avec espacement et alignement simples.',u:'Menus, cartes côte à côte, centrage. Remplace les anciens float et tableaux de mise en page.',c:`<style>
 .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -913,7 +999,7 @@ D.find(s=>s.id==='c10').items.push({"t": "TP : styliser une page avec les sélec
 const sol=D.find(s=>s.id==='c10').items[1].c;
 const bodyHtml=sol.match(/<body>([\s\S]*?)<\/body>/)[1];
 const css2=sol.match(/<style>\n([\s\S]*?)\n  <\/style>/)[1];
-const pg=st=>'<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mon Site Web</title>\n  <style>\n'+st+'\n  </style>\n</head>\n<body>'+bodyHtml+'</body>\n</html>';
+const pg=st=>'<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mon Site Web</title>\n  <style>\n'+st+'\n  </style>\n</head>\n<body>'+bodyHtml+'<\/body>\n<\/html>';
 const rp=(s,a,b)=>{if(!s.includes(a))throw new Error('TP: '+a);return s.replace(a,b)};
 let c3=css2;
 c3=rp(c3,'    nav ul { list-style: none; }\n    nav li { display: inline-block; margin-right: 15px; }\n','    nav ul { list-style: none; display: flex; gap: 15px; }\n');
@@ -996,8 +1082,8 @@ const bs=`<!DOCTYPE html>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>
-</body>
-</html>`;
+<\/body>
+<\/html>`;
 D.find(s=>s.id==='tp').items.push(
 {t:'Étape 3 : Flexbox (chapitre 10)',r:'Placer les blocs de la page avec display: flex, sans toucher au HTML.',u:'Pars de ta page de l’étape 2 (correction du TP de la section 9.10). Seul le CSS change : les règles nav li, header et main sont modifiées ou ajoutées. Le code ci-dessous est la page complète de l’étape.',xh:['Sélecteur','Consigne'],x:[['header','display: flex ; justify-content: space-between ; align-items: center : logo à gauche, menu à droite.'],['nav ul','display: flex et gap: 15px : liens sur une ligne ; la règle nav li (inline-block) devient inutile, supprime-la.'],['main','display: flex et gap: 20px : la section et l’aside côte à côte. Limite la largeur : max-width: 1000px ; margin: 0 auto.'],['section et aside','flex: 3 pour la section et flex: 1 pour l’aside (3/4 et 1/4 de la largeur).'],['footer','Texte centré avec text-align: center.']],c:pg(c3)},
 {t:'Étape 4 : Responsive (chapitre 11)',r:'Adapter la page aux petits écrans avec une media query : sous 768px, tout passe en colonne.',u:'Ajoute à la fin du CSS de l’étape 3 un bloc @media (max-width: 768px). La balise meta viewport, déjà présente dans le head, est indispensable sur téléphone.',w:'Dans l’aperçu la largeur ne change pas : ouvre ton fichier dans le navigateur puis réduis la fenêtre (ou F12, puis le mode appareil) pour voir le menu et le contenu passer en colonne.',xh:['Élément','Consigne'],x:[['meta viewport','Vérifier sa présence dans le head.'],['@media (max-width: 768px)','Ouvrir le bloc : les règles à l’intérieur ne s’appliquent que sur écran étroit.'],['header','flex-direction: column : le logo au-dessus du menu.'],['nav ul','flex-direction: column et text-align: center : liens les uns sous les autres.'],['main','flex-direction: column : la section au-dessus de l’aside.'],['Défi','Sous 480px, masquer l’aside avec display: none.']],c:pg(c4)},
@@ -1005,21 +1091,48 @@ D.find(s=>s.id==='tp').items.push(
 {t:'Bilan : ce que Bootstrap remplace',r:'Compare tes fichiers des étapes 3, 4 et 5 : le même résultat avec beaucoup moins de CSS écrit à la main.',u:'Redimensionne la fenêtre sur l’étape 5 : la grille et le menu burger réagissent sans media query personnelle.',xh:['Ton CSS (étapes 3 et 4)','Bootstrap (étape 5)'],x:[['display: flex et flex: 3 / flex: 1','row et col-md-8 / col-md-4'],['@media (max-width: 768px)','Préfixe md des classes : col-md-*, navbar-expand-md'],['Menu en ligne puis en colonne','navbar, navbar-expand-md, navbar-toggler (menu burger)'],['Bordure, padding et marge des articles','card, card-body, mb-3'],['Couleurs blue, white','bg-primary, text-white, navbar-dark'],['Style des champs de formulaire','form-control, form-label, btn btn-primary']],n:1,c:''}
 );
 })();
-const PG={"c1": "presentation", "c2": "integration", "c3": "couleurs", "c4": "unites-mesure", "c5": "positions", "c6": "fonts", "c10": "selecteurs", "ty": "typographie", "bd": "bordures-ombres", "mp": "marges-padding"};
+const PG={"c1":"presentation","c2":"integration","c3":"couleurs","c4":"unites-mesure","c5":"positions","c6":"fonts","c7":"selecteurs-simples","c8":"selecteurs-complexes","c9":"pseudo-classes","c10":"selecteurs","ty":"typographie","bd":"bordures-ombres","mp":"marges-padding","ic":"images-css"};
 function itemEl(i){const it=document.createElement('div');it.className='it';it.innerHTML='<h3>'+esc(i.t)+'<\/h3><p><b>À quoi ça sert :<\/b> '+esc(i.r)+'<\/p>'+(i.u?'<p><b>En pratique :<\/b> '+esc(i.u)+'<\/p>':'');
   if(i.L)it.appendChild(liveW(i.L));else if(i.E)it.appendChild(edW(i.E));else if(i.c!=='')it.appendChild(cb(i.c));if(i.w)it.insertAdjacentHTML('beforeend','<div class="note">'+i.w+'<\/div>');if(i.x){it.insertAdjacentHTML('beforeend','<div class="res">Explication ligne par ligne<\/div>');const t=document.createElement('table');t.className='ob';t.innerHTML='<tr><th>'+(i.xh?i.xh[0]:'Ligne')+'<\/th><th>'+(i.xh?i.xh[1]:'Rôle')+'<\/th><\/tr>'+i.x.map(r=>'<tr><td><code>'+esc(r[0])+'<\/code><\/td><td>'+esc(r[1])+'<\/td><\/tr>').join('');it.appendChild(t)}if(i.n===4)it.insertAdjacentHTML('beforeend','<div class="note">Le résultat s’affiche quand tu ouvres ce fichier index.html depuis ton dossier de travail, avec les dossiers images/ et data/ à côté (voir « Où ranger les fichiers ? »). Sur la version en ligne ces fichiers n’existent pas : l’exemple y apparaît vide.<\/div>');if(!i.n||i.n===4){it.insertAdjacentHTML('beforeend','<div class="res">Résultat<\/div>');it.appendChild(i.d?direct(i.c):res(i.c))}return it}
 const app=document.getElementById('app'),menu=document.getElementById('menu');
-D.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;a.dataset.id=s.id;menu.appendChild(a);
+D.forEach(s=>{
+ if(s.id==='c10')[
+  ['c7','9.7 Sélecteurs simples','selecteurs-simples.html'],
+  ['c8','9.8 Sélecteurs complexes','selecteurs-complexes.html'],
+  ['c9','9.9 Pseudo-classes','pseudo-classes.html']
+ ].forEach(x=>{const link=document.createElement('a');link.href='pages/'+x[2];link.textContent=x[1];link.dataset.id='page-'+x[0];menu.appendChild(link)});
+ const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.t;a.dataset.id=s.id;menu.appendChild(a);
+ if(s.id==='ic')[
+  ['bg','9.15 Arrière-plans CSS','arriere-plans.html'],
+  ['di','9.16 display','display-css.html'],
+  ['pos','9.17 Positionnement CSS','positionnement-css.html'],
+  ['fl','9.18 float et clear','float-css.html']
+ ].forEach(x=>{const link=document.createElement('a');link.href='pages/'+x[2];link.textContent=x[1];link.dataset.id='page-'+x[0];menu.appendChild(link)});
  const sec=document.createElement('section');sec.id='s-'+s.id;sec.innerHTML='<h2 class="s">'+s.t+'<\/h2><p class="lead">'+s.l.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<\/p>';
  if(s.id==='ob'){const t=document.createElement('table');t.className='ob';t.innerHTML='<tr><th>Obsolète<\/th><th>Remplacer par<\/th><\/tr>'+OB.map(r=>'<tr><td><code>'+esc(r[0])+'<\/code><\/td><td><code>'+esc(r[1])+'<\/code><\/td><\/tr>').join('');sec.appendChild(t);
   sec.insertAdjacentHTML('beforeend','<div class="note">Corrections du PDF : écrire <code>&lt;!DOCTYPE html&gt;<\/code> (pas « htlm »), utiliser des guillemets droits <code>"…"<\/code> (pas « … »), et fermer avec <code>&lt;/body&gt;<\/code> avant <code>&lt;/html&gt;<\/code>.<\/div>')}
  if(PG[s.id])sec.insertAdjacentHTML('beforeend','<a class="pop" target="_blank" href="pages/'+PG[s.id]+'.html">Ouvrir cette section dans une nouvelle page ↗<\/a>');
  if(s.html)sec.insertAdjacentHTML('beforeend',s.html);
+ if(s.id==='ic')sec.insertAdjacentHTML('beforeend','<div class="it"><h3>Tutoriels CSS — suite du chapitre Images</h3><p>Choisis un sujet pour voir son explication, les usages courants, le code et son résultat :</p><p><a href="pages/arriere-plans.html">Arrière-plans CSS</a> · <a href="pages/display-css.html">display</a> · <a href="pages/positionnement-css.html">Positionnement CSS</a> · <a href="pages/float-css.html">float et clear</a></p></div>');
  s.items.forEach(i=>{sec.appendChild(itemEl(i))});
  app.appendChild(sec)});
-function go(){const id=(location.hash||'#sq').slice(1);document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id==='s-'+id));
+const THEME_KEY='m104-theme';
+function currentTheme(){const t=document.documentElement.dataset.theme;return (t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function syncThemeBtn(){const b=document.getElementById('thm');if(!b)return;const dark=currentTheme()==='dark';b.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';b.title='Basculer entre thème clair et thème sombre';b.onclick=()=>{const t=currentTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem(THEME_KEY,t)}catch(e){};syncThemeBtn()}}
+(function(){try{const t=localStorage.getItem(THEME_KEY);if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();syncThemeBtn();
+const NAV_KEY='m104-nav-scroll',navEl=document.querySelector('nav');
+function navScroll(){try{return parseInt(sessionStorage.getItem(NAV_KEY)||'0',10)||0}catch(e){return 0}}
+function saveNavScroll(){try{sessionStorage.setItem(NAV_KEY,String(navEl.scrollTop))}catch(e){}}
+navEl.scrollTop=navScroll();navEl.addEventListener('scroll',saveNavScroll,{passive:true});addEventListener('pagehide',saveNavScroll);
+function go(){let id=(location.hash||'#sq').slice(1);
+ if(!document.getElementById('s-'+id)){
+  if(['bg','di','pos','fl'].includes(id))id='ic';
+  else if(['c7','c8','c9'].includes(id))id='c10';
+  else if(!document.getElementById('s-'+id))id='sq';
+ }
+ document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id==='s-'+id));
  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.id===id));document.querySelector('nav').classList.remove('open');scrollTo(0,0)}
-addEventListener('hashchange',go);go();
+addEventListener('hashchange',go);addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('nav').classList.remove('open')});go();
 </script>
 </body>
 </html>
