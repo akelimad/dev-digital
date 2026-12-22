@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Protéger une base de données</title><style>*{box-sizing:border-box}body{margin:0;background:#eef1f7;color:#161616;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{background:#9f1239;color:#fff;text-align:center;padding:2rem 1rem}header h1{margin:0;font-size:1.9rem}header p{margin:.4rem 0 0;opacity:.9}
+main{padding:1rem clamp(8px,2vw,32px) 3rem;display:flex;flex-direction:column;gap:1.2rem}
+.bloc{background:#fff;border:1px solid #d5dee4;border-radius:10px;padding:1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.num{font-size:1.25rem;font-weight:700;color:#9f1239;border-bottom:3px solid #9f1239;padding-bottom:.4rem}
+.subhead{margin:.6rem 0 0;color:#9f1239}p{margin:0}code{background:#eef1f7;padding:0 .3rem;border-radius:3px;font-size:.92em}
+.retenir{background:#fcf4d6;border-radius:6px;padding:.8rem 1.2rem}.retenir ul{margin:.3rem 0 0}
+.cl{position:relative}.code-block,pre{background:#161616;color:#f4f4f4;padding:3rem 1rem 1rem;border-radius:6px;overflow-x:auto;margin:0;font:14px/1.5 Consolas,monospace;white-space:pre}
+.btn{position:absolute;top:.5rem;right:.5rem;font:13px system-ui;background:#1f3a47;color:#fff;border:1px solid #4b6b7a;border-radius:4px;padding:.2rem .7rem;cursor:pointer}
+.idxdemo pre{padding:1rem}.idxdemo{border:1px solid #d5dee4;border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.7rem}.ctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.ctl .btn{position:static}
+.duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.idxdemo table{border-collapse:collapse;width:100%;margin-top:.3rem}.idxdemo td,.idxdemo th{border:1px solid #d5dee4;padding:.3rem .5rem;text-align:left}
+.idxdemo tr.lu{background:#fff3b0}.idxdemo tr.ok{background:#a7f0ba;font-weight:700}.idxdemo tr.mid{background:#cfe3ff}.idxdemo tr.out{opacity:.35}.msg{font-weight:600}
+.acc{border:1px solid #d5dee4;border-radius:8px}.acc summary{cursor:pointer;font-weight:600;padding:.7rem 1rem}.acc>div{padding:0 1rem 1rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.duo>div{border-radius:6px;padding:.7rem}.non{background:#fff1f1}.oui{background:#defbe6}.duo pre{padding:.8rem;white-space:pre-wrap;margin-top:.4rem}
+.acc .acc{margin-top:.5rem}.clair{display:flex;flex-direction:column;gap:.7rem}
+@media(max-width:700px){.duo,.duo2{grid-template-columns:1fr}}</style></head><body><header><h1>Protéger une base de données</h1><p>Sauvegarde · utilisateurs · privilèges · rôles</p></header><main><section class="bloc"><div class="num">1. Règles de sécurité</div><div class="retenir"><b>À retenir</b><ul><li>Sauvegarder régulièrement la base.</li><li>Donner à chaque utilisateur le <b>minimum de droits</b>.</li><li>Utiliser des mots de passe forts et éviter les comptes partagés.</li><li>Chiffrer les échanges et mettre à jour le serveur.</li></ul></div><p>Protéger une base, c’est garantir sa confidentialité, son intégrité et sa disponibilité.</p></section><section class="bloc"><div class="num">2. Sauvegarde et restauration</div><div class="retenir"><b>À retenir</b><ul><li>Sauvegarde : <code>mysqldump</code>. Restauration : <code>mysql</code> avec <code>&lt;</code>.</li></ul></div><p>L’outil <code>mysqldump</code> crée un fichier SQL. Ces commandes se tapent dans le terminal, pas dans MySQL.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># Sauvegarder
+mysqldump -u root -p ofppt_glogiciels &gt; glogiciels.sql
+
+# Restaurer : 1) créer la base vide
+mysql -u root -p -e "CREATE DATABASE ofppt_glogiciels"
+# 2) importer le fichier
+mysql -u root -p ofppt_glogiciels &lt; glogiciels.sql</pre></div></section><section class="bloc"><div class="num">3. Utilisateurs, privilèges et rôles</div><div class="clair"><h3 class="subhead">A. Gérer les utilisateurs</h3><p>Un compte s’écrit <code>'login'@'hôte'</code>. À la création, il n’a aucun droit sur les données.</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer
+CREATE USER 'amina'@'localhost' IDENTIFIED BY 'Amina#2026';
+-- Changer le mot de passe
+ALTER USER 'amina'@'localhost' IDENTIFIED BY 'Nouveau#2026';
+-- Renommer
+RENAME USER 'amina'@'localhost' TO 'amina_dev'@'localhost';
+-- Lister
+SELECT user, host FROM mysql.user;
+-- Supprimer
+DROP USER 'amina_dev'@'localhost';</pre></div><h3 class="subhead">Se connecter depuis plusieurs hôtes : le joker %</h3><p>L'hôte indique <b>d'où</b> l'utilisateur a le droit de se connecter. Avec le joker <code>%</code>, un seul compte suffit pour plusieurs hôtes, sans créer un utilisateur par hôte.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Hanane peut se connecter depuis n'importe quel hôte
+CREATE USER 'hanane'@'%' IDENTIFIED BY 'Hanane#2026';
+
+-- Said peut se connecter depuis toute adresse IP commençant par 194.28.12
+CREATE USER 'said'@'194.28.12.%' IDENTIFIED BY 'Said#2026';
+
+-- Saadi peut se connecter uniquement depuis le serveur lui-même
+CREATE USER 'saadi'@'localhost' IDENTIFIED BY 'Saadi#2026';</pre></div><p><code>'hanane'@'%'</code> et <code>'hanane'@'localhost'</code> sont deux comptes différents. Pour la sécurité, évitez <code>%</code> quand ce n'est pas nécessaire et préférez une adresse précise.</p><h3 class="subhead">B. Gérer les privilèges</h3><p><code>GRANT</code> accorde un droit, <code>REVOKE</code> le retire. Niveaux : <code>*.*</code> (serveur), <code>ofppt_glogiciels.*</code> (base), <code>ofppt_glogiciels.Developpeur</code> (table).</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer l’utilisateur
+CREATE USER 'karim'@'localhost' IDENTIFIED BY 'Karim#2026';
+-- Accorder
+GRANT SELECT, INSERT ON ofppt_glogiciels.Developpeur TO 'karim'@'localhost';
+-- Vérifier
+SHOW GRANTS FOR 'karim'@'localhost';
+-- Retirer
+REVOKE INSERT ON ofppt_glogiciels.Developpeur FROM 'karim'@'localhost';</pre></div><h3 class="subhead">C. Gérer les rôles (MySQL 8)</h3><p>Un rôle est un groupe de privilèges : on le crée, on lui donne des droits, puis on l’attribue aux comptes.</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- 1. Créer le rôle
+CREATE ROLE 'chef_projet';
+-- 2. Lui donner des privilèges
+GRANT SELECT, INSERT, UPDATE ON ofppt_glogiciels.* TO 'chef_projet';
+-- 3. L'attribuer à un utilisateur
+GRANT 'chef_projet' TO 'karim'@'localhost';
+-- 4. L'activer à chaque connexion
+SET DEFAULT ROLE 'chef_projet' TO 'karim'@'localhost';
+-- Vérifier
+SHOW GRANTS FOR 'karim'@'localhost' USING 'chef_projet';
+-- Retirer le rôle, puis le supprimer
+REVOKE 'chef_projet' FROM 'karim'@'localhost';
+-- Supprimer le rôle
+DROP ROLE 'chef_projet';</pre></div></div></section><section class="bloc"><div class="num">4. Exercices</div><h3 class="subhead">Étape 1 : Création d'utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créez un utilisateur nommé lecteur_dev avec un mot de passe "pass@123".
+-- Créez un utilisateur nommé gestionnaire_real avec un mot de passe "pass@123".
+-- Créez un utilisateur nommé employe_logiciel avec un mot de passe "pass@123".
+-- Créez un utilisateur nommé admin_global avec un mot de passe "pass@123".</pre></div><h3 class="subhead">Étape 2 : Attribution des privilèges aux utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- donner à lecteur_dev uniquement le privilège SELECT sur la table Developpeur.
+-- donner à gestionnaire_real les privilèges pour insérer et mettre à jour les données dans la table Realisation.
+-- donner à employe_logiciel les privilèges pour lire et modifier les colonnes NomLog et Prix de la table Logiciel.
+-- donner à admin_global tous les privilèges (ALL PRIVILEGES) sur toutes les tables.
+-- retirer le privilege de mise à jour pour l'utilisateur 'gestionnaire_real'@'localhost';</pre></div><h3 class="subhead">Étape 3 : Création de rôles</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créez un rôle nommé role_lecteur avec les privilèges suivants :
+-- Lecture sur les tables Developpeur et Realisation.
+
+-- Créez un rôle nommé role_logiciel avec les privilèges suivants :
+-- Lecture et mise à jour sur la colonne Prix de la table Logiciel.
+
+-- Créez un rôle nommé role_projet avec les privilèges suivants :
+-- Tous les privilèges (ALL PRIVILEGES) sur la table Projet.</pre></div><h3 class="subhead">Étape 4 : Attribution des rôles aux utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Assignez le rôle role_lecteur à un nouvel utilisateur nommé lecteur1.
+-- Assignez le rôle role_logiciel à un nouvel utilisateur nommé responsable_logiciel.
+-- Assignez le rôle role_projet à un nouvel utilisateur nommé manager_projet.</pre></div><h3 class="subhead">Correction</h3><p>Essayez d’abord, puis ouvrez la correction de chaque étape.</p><details class="acc"><summary>Correction : Étape 1 : Création d'utilisateurs</summary><div style="padding:0 1rem 1rem"><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer l’utilisateur
+CREATE USER 'lecteur_dev'@'localhost' IDENTIFIED BY 'pass@123';
+-- Créer l’utilisateur
+CREATE USER 'gestionnaire_real'@'localhost' IDENTIFIED BY 'pass@123';
+-- Créer l’utilisateur
+CREATE USER 'employe_logiciel'@'localhost' IDENTIFIED BY 'pass@123';
+-- Créer l’utilisateur
+CREATE USER 'admin_global'@'localhost' IDENTIFIED BY 'pass@123';</pre></div></div></details><details class="acc"><summary>Correction : Étape 2 : Attribution des privilèges aux utilisateurs</summary><div style="padding:0 1rem 1rem"><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Donner des privilèges
+GRANT SELECT ON ofppt_glogiciels.Developpeur TO 'lecteur_dev'@'localhost';
+
+-- Donner des privilèges
+GRANT INSERT, UPDATE ON ofppt_glogiciels.Realisation TO 'gestionnaire_real'@'localhost';
+
+-- Donner des privilèges
+GRANT SELECT (NomLog, Prix), UPDATE (NomLog, Prix)
+  ON ofppt_glogiciels.Logiciel TO 'employe_logiciel'@'localhost';
+
+-- Donner tous les privilèges
+GRANT ALL PRIVILEGES ON ofppt_glogiciels.* TO 'admin_global'@'localhost';
+
+-- Retirer des privilèges
+REVOKE UPDATE ON ofppt_glogiciels.Realisation FROM 'gestionnaire_real'@'localhost';
+
+-- Afficher les privilèges
+SHOW GRANTS FOR 'gestionnaire_real'@'localhost';</pre></div></div></details><details class="acc"><summary>Correction : Étape 3 : Création de rôles</summary><div style="padding:0 1rem 1rem"><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer le rôle
+CREATE ROLE 'role_lecteur';
+-- Donner des privilèges
+GRANT SELECT ON ofppt_glogiciels.Developpeur TO 'role_lecteur';
+-- Donner des privilèges
+GRANT SELECT ON ofppt_glogiciels.Realisation TO 'role_lecteur';
+
+-- Créer le rôle
+CREATE ROLE 'role_logiciel';
+-- Donner des privilèges
+GRANT SELECT (Prix), UPDATE (Prix)
+  ON ofppt_glogiciels.Logiciel TO 'role_logiciel';
+
+-- Créer le rôle
+CREATE ROLE 'role_projet';
+-- Donner tous les privilèges
+GRANT ALL PRIVILEGES ON ofppt_glogiciels.Projet TO 'role_projet';</pre></div></div></details><details class="acc"><summary>Correction : Étape 4 : Attribution des rôles aux utilisateurs</summary><div style="padding:0 1rem 1rem"><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer l’utilisateur
+CREATE USER 'lecteur1'@'localhost' IDENTIFIED BY 'pass@123';
+-- Attribuer le rôle à l’utilisateur
+GRANT 'role_lecteur' TO 'lecteur1'@'localhost';
+-- Activer le rôle à la connexion
+SET DEFAULT ROLE 'role_lecteur' TO 'lecteur1'@'localhost';
+
+-- Créer l’utilisateur
+CREATE USER 'responsable_logiciel'@'localhost' IDENTIFIED BY 'pass@123';
+-- Attribuer le rôle à l’utilisateur
+GRANT 'role_logiciel' TO 'responsable_logiciel'@'localhost';
+-- Activer le rôle à la connexion
+SET DEFAULT ROLE 'role_logiciel' TO 'responsable_logiciel'@'localhost';
+
+-- Créer l’utilisateur
+CREATE USER 'manager_projet'@'localhost' IDENTIFIED BY 'pass@123';
+-- Attribuer le rôle à l’utilisateur
+GRANT 'role_projet' TO 'manager_projet'@'localhost';
+-- Activer le rôle à la connexion
+SET DEFAULT ROLE 'role_projet' TO 'manager_projet'@'localhost';
+
+-- Afficher les privilèges
+SHOW GRANTS FOR 'lecteur1'@'localhost' USING 'role_lecteur';</pre></div></div></details><p>Rappel : sans <code>SET DEFAULT ROLE</code>, l’utilisateur doit exécuter <code>SET ROLE</code> après sa connexion. Un privilège sur des colonnes s’écrit <code>SELECT (col1, col2)</code>.</p></section></main><script></script><script>(function(){const K=/^(?:CREATE|ALTER|DROP|GRANT|REVOKE|SHOW|SELECT|FROM|WHERE|AND|OR|ON|TO|INSERT|UPDATE|DELETE|INTO|VALUES|SET|PREPARE|EXECUTE|USING|DEALLOCATE|EXPLAIN|INDEX|UNIQUE|USER|ROLE|TABLE|DATABASE|IDENTIFIED|BY|DEFAULT|IF|EXISTS|RENAME|FLUSH|PRIVILEGES|ALL|LIKE|JOIN|INNER|LEFT|UNION|DISTINCT|ORDER|GROUP|IN|IS|NOT|NULL|AS|WITH|OPTION|mysqldump|mysql)$/i;
+const T=/(--\s.*|#.*)|('[^'\n]*'|"[^"\n]*")|(@?\w+)|([\s\S])/g;
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.querySelectorAll('pre').forEach(p=>{const t=p.textContent;let o='';t.replace(T,(m,c,s,w,x)=>{o+=c?'<span style="color:#8fa9b3;font-style:italic">'+E(c)+'</span>':s?'<span style="color:#f2c879">'+E(s)+'</span>':w?(/^\d+$/.test(w)?'<span style="color:#c9a7ff">'+w+'</span>':K.test(w)?'<span style="color:#6cc7ff;font-weight:600">'+w+'</span>':E(w)):E(x);return m});p.innerHTML=o})})();</script></body></html>
