@@ -19,9 +19,20 @@ main{padding:1rem clamp(8px,2vw,32px) 3rem;display:flex;flex-direction:column;ga
 .qry{background:#161616;color:#f4f4f4;padding:.8rem 1rem;border-radius:6px;font:14px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word;min-height:3rem}.qry mark{background:#b91c1c;color:#fff;padding:0 2px;border-radius:2px}
 .sim .btn{position:static}.res-ok{color:#b91c1c}.res-no{color:#0f6b2f}</style><style>.bars{display:flex;flex-direction:column;gap:.8rem}.bars>div{display:grid;grid-template-columns:230px 1fr 70px;gap:.6rem;align-items:center}
 .bt{background:#eef1f7;border-radius:4px;height:26px;overflow:hidden}.bf{height:100%;transition:width .25s}.rd{background:#0f766e}.wr{background:#c2410c}
-@media(max-width:700px){.bars>div{grid-template-columns:1fr 70px}.bars>div>span{grid-column:1/-1}}</style></head><body><header><h1>Optimiser une base de données</h1><p>Index · requêtes préparées · EXPLAIN</p></header><main><section class="bloc"><div class="num">1. Les index</div><div class="retenir"><b>À retenir</b><ul><li>Indexer les colonnes utilisées dans <code>WHERE</code>, <code>JOIN</code> et <code>ORDER BY</code>.</li><li>Un index prend de la place (disque et mémoire).</li><li>Il ralentit les <code>INSERT</code>, <code>UPDATE</code> et <code>DELETE</code> : il faut donc <b>éviter les index inutiles</b>.</li></ul></div><p>Un index fonctionne comme l’index d’un livre : il évite de lire toute la table pour trouver une valeur.</p><div class="idxdemo"><h3 class="subhead">Démonstration : que fait CREATE INDEX ?</h3>
+@media(max-width:700px){.bars>div{grid-template-columns:1fr 70px}.bars>div>span{grid-column:1/-1}}</style><style>.theo{display:flex;flex-direction:column;gap:.6rem}.tb{border-collapse:collapse;width:100%}.tb th,.tb td{border:1px solid #d5dee4;padding:.5rem .7rem;text-align:left;vertical-align:top}.tb th:first-child{background:#defbe6}.tb th:last-child{background:#fff1f1}</style></head><body><header><h1>Optimiser une base de données</h1><p>Index · requêtes préparées · EXPLAIN</p></header><main><section class="bloc"><div class="num">1. Les index</div><div class="theo"><h3 class="subhead">Pourquoi créer des index ?</h3>
+<p>Sans index, pour trouver une ligne, MySQL lit <b>toute la table</b>. Avec un index, il va directement à la bonne ligne. Les index accélèrent les recherches (<code>WHERE</code>), les jointures (<code>JOIN</code>) et les tris (<code>ORDER BY</code>). Ils servent surtout sur les tables qui contiennent beaucoup de lignes.</p>
+<h3 class="subhead">Combien d'index ?</h3>
+<p>Le moins possible : <b>seulement ceux qui sont utiles</b>. Chaque index prend de la place et doit être mis à jour à chaque <code>INSERT</code>, <code>UPDATE</code> et <code>DELETE</code>. En pratique, quelques index par table suffisent (repère : 1 à 4, voir le graphique plus bas). Une table surtout consultée peut en avoir un peu plus, une table très modifiée en aura moins.</p>
+<h3 class="subhead">Sur quelles colonnes ?</h3>
+<table class="tb"><tr><th>À indexer</th><th>À ne pas indexer</th></tr>
+<tr><td>Colonnes utilisées dans <code>WHERE</code> (ex : <code>NomDev</code>, <code>Email</code>)</td><td>Colonnes jamais utilisées pour chercher ou trier</td></tr>
+<tr><td>Colonnes de jointure (ex : <code>NumDev</code> dans <code>Realisation</code>)</td><td>Colonnes avec très peu de valeurs différentes (ex : sexe, oui/non)</td></tr>
+<tr><td>Colonnes de <code>ORDER BY</code> et <code>GROUP BY</code></td><td>Colonnes modifiées très souvent</td></tr>
+<tr><td>Colonnes avec des valeurs variées ou uniques (ex : e-mail)</td><td>Très petites tables (la lecture complète est déjà rapide)</td></tr></table>
+<p>La clé primaire a déjà un index, créé automatiquement : inutile d'en ajouter un.</p></div>
+<h3 class="subhead">Comment ça marche ?</h3><p>Un index fonctionne comme l’index d’un livre : il évite de lire toute la table pour trouver une valeur. Essayez la démonstration.</p><div class="idxdemo"><h3 class="subhead">Démonstration : que fait CREATE INDEX ?</h3>
 <pre class="code-block">-- Créer un index
-CREATE INDEX idx_nomdev ON ofppt_glogiciels.Developpeur (NomDev);
+CREATE INDEX idx_nomdev ON Developpeur (NomDev);
 
 -- Chercher des lignes selon un critère
 SELECT * FROM Developpeur WHERE NomDev = 'Tazi';</pre>
@@ -42,7 +53,7 @@ CREATE UNIQUE INDEX idx_email ON Developpeur (Email);  -- sans doublons
 -- Afficher les index de la table
 SHOW INDEX FROM Developpeur;
 -- Supprimer un index
-DROP INDEX idx_nomdev ON Developpeur;</pre></div></section><section class="bloc"><div class="num">2. Les requêtes préparées</div><div class="retenir"><b>À retenir</b><ul><li>Trois étapes : <code>PREPARE</code>, <code>EXECUTE</code>, <code>DEALLOCATE PREPARE</code>.</li></ul></div><p>La requête est analysée une seule fois, puis exécutée avec différentes valeurs. Les valeurs ne sont pas interprétées comme du SQL, ce qui protège contre l’injection SQL.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Préparer la requête (le ? sera remplacé par une valeur)
+DROP INDEX idx_nomdev ON Developpeur;</pre></div><div class="retenir"><b>À retenir</b><ul><li>Indexer les colonnes utilisées dans <code>WHERE</code>, <code>JOIN</code> et <code>ORDER BY</code>.</li><li>Un index prend de la place (disque et mémoire).</li><li>Il ralentit les <code>INSERT</code>, <code>UPDATE</code> et <code>DELETE</code> : il faut donc <b>éviter les index inutiles</b>.</li></ul></div></section><section class="bloc"><div class="num">2. Les requêtes préparées</div><p>La requête est analysée une seule fois, puis exécutée avec différentes valeurs. Les valeurs ne sont pas interprétées comme du SQL, ce qui protège contre l’injection SQL.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Préparer la requête (le ? sera remplacé par une valeur)
 PREPARE req FROM
  'SELECT NomDev FROM Developpeur WHERE NumDev = ?';
 -- Donner une valeur au paramètre
@@ -50,49 +61,40 @@ SET @n = 3;
 -- Exécuter la requête préparée
 EXECUTE req USING @n;
 -- Libérer la requête préparée
-DEALLOCATE PREPARE req;</pre></div></section><section class="bloc" id="injection"><div class="num">3. L’injection SQL</div>
+DEALLOCATE PREPARE req;</pre></div><div class="retenir"><b>À retenir</b><ul><li>Trois étapes : <code>PREPARE</code>, <code>EXECUTE</code>, <code>DEALLOCATE PREPARE</code>.</li></ul></div></section><section class="bloc" id="injection"><div class="num">3. L’injection SQL</div>
 <p>Si on <b>colle</b> ce que l’utilisateur tape dans la requête, il peut y glisser du SQL et modifier son sens. Essayez ce formulaire de connexion.</p>
-<div class="retenir"><b>À retenir</b><ul><li><code>' OR 1=1 -- </code> rend la condition toujours vraie : <code>--</code> met le reste de la requête en commentaire (le mot de passe n’est plus vérifié).</li><li>Ne jamais concaténer les saisies dans une requête : utiliser une <b>requête préparée</b>.</li></ul></div>
 <div class="sim"><p>Table <code>utilisateurs</code> : <b>admin</b> / admin123 · <b>sara</b> / sara456</p>
 <div class="ctl"><label>Login <input id="lg" value="admin"/></label><label>Mot de passe <input id="pw" value="admin123"/></label></div>
 <div class="ctl"><label><input checked="" name="md" type="radio" value="v"/> Concaténation (vulnérable)</label><label><input name="md" type="radio" value="p"/> Requête préparée</label></div>
 <div class="ctl"><button class="btn" id="go" type="button">Se connecter</button><button class="btn" id="a1" type="button">Exemple : ' OR 1=1 -- </button><button class="btn" id="a2" type="button">Exemple : admin' -- </button><button class="btn" id="a0" type="button">Connexion normale</button></div>
-<div class="qry" id="qry"></div><p class="msg" id="res"></p></div></section><section class="bloc"><div class="num">4. Vérifier avec EXPLAIN</div><p><code>EXPLAIN</code> montre comment MySQL exécute une requête.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Afficher le plan d’exécution
-EXPLAIN SELECT * FROM Developpeur WHERE NomDev = 'Tazi';</pre></div><p><code>type = ALL</code> : toute la table est lue. <code>type = ref</code> et <code>key = idx_nomdev</code> : l’index est utilisé.</p></section><section class="bloc"><div class="num">5. Conseils d’écriture des requêtes</div><p>Ouvrez chaque conseil pour voir la mauvaise et la bonne écriture.</p><details class="acc"><summary>1. Éviter SELECT *</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT * FROM Developpeur;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NumDev, NomDev FROM Developpeur;</pre></div></div></details><details class="acc"><summary>2. IN ou EXISTS (comparer avec EXPLAIN)</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur
-WHERE NumDev IN
-  (SELECT NumDev FROM Realisation);</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomDev FROM Developpeur d
-WHERE EXISTS
-  (SELECT 1 FROM Realisation r
-   WHERE r.NumDev = d.NumDev);</pre></div></div></details><details class="acc"><summary>3. Pas de fonction sur la colonne filtrée</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomLog FROM Logiciel
+<div class="qry" id="qry"></div><p class="msg" id="res"></p></div><div class="retenir"><b>À retenir</b><ul><li><code>' OR 1=1 -- </code> rend la condition toujours vraie : <code>--</code> met le reste de la requête en commentaire (le mot de passe n’est plus vérifié).</li><li>Ne jamais concaténer les saisies dans une requête : utiliser une <b>requête préparée</b>.</li></ul></div></section><section class="bloc"><div class="num">4. Vérifier avec EXPLAIN</div><p><code>EXPLAIN</code> montre comment MySQL exécute une requête.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Afficher le plan d’exécution
+EXPLAIN SELECT * FROM Developpeur WHERE NomDev = 'Tazi';</pre></div><p><code>type = ALL</code> : toute la table est lue. <code>type = ref</code> et <code>key = idx_nomdev</code> : l’index est utilisé.</p></section><section class="bloc"><div class="num">5. Conseils d’écriture des requêtes</div><p>Ouvrez chaque conseil pour voir la mauvaise et la bonne écriture.</p><details class="acc"><summary>1. Lire seulement les colonnes utiles</summary><div><p>Moins de données à lire et à envoyer au client.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT * FROM Developpeur;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomDev, Adresse FROM Developpeur;</pre></div></div></div></details><details class="acc"><summary>2. Ne pas mettre de fonction sur la colonne filtrée</summary><div><p>La fonction empêche MySQL d'utiliser l'index de la colonne. Les deux requêtes donnent le même résultat.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomLog FROM Logiciel
 WHERE YEAR(DateDeb) = 2026;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomLog FROM Logiciel
 WHERE DateDeb &gt;= '2026-01-01'
-  AND DateDeb &lt; '2027-01-01';</pre></div></div></details><details class="acc"><summary>4. Pas de % au début d’un LIKE (si le besoin le permet)</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur
-WHERE NomDev LIKE '%ala';</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomDev FROM Developpeur
+  AND DateDeb &lt; '2027-01-01';</pre></div></div></div></details><details class="acc"><summary>3. Éviter le % au début d'un LIKE</summary><div><p>Comme chercher un mot par sa fin dans un dictionnaire : l'index ne sert pas. Les résultats sont différents, à utiliser seulement si le besoin le permet.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur
+WHERE NomDev LIKE '%ala';
+-- noms qui FINISSENT par ala</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomDev FROM Developpeur
 WHERE NomDev LIKE 'ala%';
--- cherche au début du nom</pre></div></div></details><details class="acc"><summary>5. INNER JOIN si la correspondance est obligatoire</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT d.NomDev, r.NumDev
+-- noms qui COMMENCENT par ala</pre></div></div></div></details><details class="acc"><summary>4. INNER JOIN quand on veut seulement les correspondances</summary><div><p>Même résultat, requête plus simple. On garde <code>LEFT JOIN</code> seulement si on veut aussi les lignes sans correspondance.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT d.NomDev, r.NumDev
 FROM Developpeur d
 LEFT JOIN Realisation r ON r.NumDev = d.NumDev
 WHERE r.NumDev IS NOT NULL;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT d.NomDev, r.NumDev
 FROM Developpeur d
-INNER JOIN Realisation r ON r.NumDev = d.NumDev;</pre></div></div></details><details class="acc"><summary>6. DISTINCT, UNION, ORDER BY seulement si nécessaire</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur
+INNER JOIN Realisation r ON r.NumDev = d.NumDev;</pre></div></div></div></details><details class="acc"><summary>5. UNION ALL plutôt que UNION</summary><div><p>UNION supprime les doublons, ce qui demande du travail en plus. UNION ALL les garde : à utiliser si les doublons ne gênent pas.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur
 UNION
 SELECT NomLog FROM Logiciel;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT NomDev FROM Developpeur
 UNION ALL
--- si les doublons sont acceptés
-SELECT NomLog FROM Logiciel;</pre></div></div></details><details class="acc"><summary>7. Éviter le problème N+1</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>-- répété pour chaque développeur
-SELECT * FROM Realisation
-WHERE NumDev = 1;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>SELECT d.NomDev, r.*
+SELECT NomLog FROM Logiciel;</pre></div></div></div></details><details class="acc"><summary>6. Éviter le problème N+1</summary><div><p>Au lieu d'une requête par développeur (N requêtes), une seule jointure donne le même résultat avec moins d'allers-retours.</p><div class="duo"><div class="non"><b>✗ À éviter</b><pre>-- 1 requête pour la liste
+SELECT NumDev, NomDev FROM Developpeur;
+
+-- puis 1 requête PAR développeur (N fois)
+SELECT * FROM Realisation WHERE NumDev = 1;
+SELECT * FROM Realisation WHERE NumDev = 2;
+-- ...</pre></div><div class="oui"><b>✓ Optimisé</b><pre>-- 1 seule requête
+SELECT d.NomDev, r.*
 FROM Developpeur d
-JOIN Realisation r ON r.NumDev = d.NumDev;</pre></div></div></details><details class="acc"><summary>8. Requêtes préparées</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>SELECT NomDev FROM Developpeur WHERE NumDev = 1;
-SELECT NomDev FROM Developpeur WHERE NumDev = 2;</pre></div><div class="oui"><b>✓ Optimisé</b><pre>PREPARE req FROM
- 'SELECT NomDev FROM Developpeur WHERE NumDev = ?';
-SET @n = 1;
-EXECUTE req USING @n;
-DEALLOCATE PREPARE req;</pre></div></div></details><details class="acc"><summary>9. Inspecter avec EXPLAIN</summary><div class="duo"><div class="non"><b>✗ À éviter</b><pre>-- supposer que la requête est rapide
-SELECT NomDev FROM Developpeur
-WHERE Adresse = 'Rabat';</pre></div><div class="oui"><b>✓ Optimisé</b><pre>EXPLAIN SELECT NomDev FROM Developpeur
-WHERE Adresse = 'Rabat';</pre></div></div></details></section><section class="bloc"><div class="num">6. Exercices</div><p>Cherchez la réponse avant d’ouvrir la correction.</p><details class="acc"><summary>Exercice 1 : Créer un index</summary><div style="padding:0 1rem 1rem"><p>Créez un index nommé <code>idx_adresse</code> sur la colonne <code>Adresse</code> de <code>Developpeur</code>, puis affichez les index de la table.</p><details><summary><b>Correction</b></summary><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer un index
-CREATE INDEX idx_adresse ON ofppt_glogiciels.Developpeur (Adresse);
+INNER JOIN Realisation r ON r.NumDev = d.NumDev;</pre></div></div></div></details></section><section class="bloc"><div class="num">6. Exercices</div><p>Cherchez la réponse avant d’ouvrir la correction.</p><details class="acc"><summary>Exercice 1 : Créer un index</summary><div style="padding:0 1rem 1rem"><p>Créez un index nommé <code>idx_adresse</code> sur la colonne <code>Adresse</code> de <code>Developpeur</code>, puis affichez les index de la table.</p><details><summary><b>Correction</b></summary><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer un index
+CREATE INDEX idx_adresse ON Developpeur (Adresse);
 -- Afficher les index de la table
 SHOW INDEX FROM Developpeur;</pre></div></details></div></details><details class="acc"><summary>Exercice 2 : Index unique</summary><div style="padding:0 1rem 1rem"><p>On veut interdire deux développeurs avec le même e-mail et accélérer la recherche par e-mail. Quel index créer ?</p><details><summary><b>Correction</b></summary><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer un index unique (refuse les doublons)
 CREATE UNIQUE INDEX idx_email ON Developpeur (Email);</pre></div><p>Un index <code>UNIQUE</code> refuse les doublons et accélère aussi la recherche.</p></details></div></details><details class="acc"><summary>Exercice 3 : Supprimer un index</summary><div style="padding:0 1rem 1rem"><p>L’index <code>idx_adresse</code> n’est plus utilisé. Supprimez-le et expliquez pourquoi il vaut mieux le faire.</p><details><summary><b>Correction</b></summary><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Supprimer un index
@@ -141,7 +143,7 @@ document.querySelectorAll('[name=md]').forEach(e=>e.onchange=run);run()})();</sc
 const r=Math.max(7,Math.round(140/(1+n*1.9))),w=Math.round(5+n*4.2+(n>5?(n-5)*3.5:0));
 $('br').style.width=Math.min(100,r/160*100)+'%';$('bw').style.width=Math.min(100,w/160*100)+'%';$('vr').textContent=r+' ms';$('vw').textContent=w+' ms';
 $('vd').textContent=n==0?'Aucun index : les lectures sont lentes.':n<=4?'Bon équilibre : lectures rapides, écritures correctes.':'Trop d’index : les écritures deviennent lentes.'}
-$('sl').oninput=u;u()})();</script><script>(function(){const K=/^(?:CREATE|ALTER|DROP|GRANT|REVOKE|SHOW|SELECT|FROM|WHERE|AND|OR|ON|TO|INSERT|UPDATE|DELETE|INTO|VALUES|SET|PREPARE|EXECUTE|USING|DEALLOCATE|EXPLAIN|INDEX|UNIQUE|USER|ROLE|TABLE|DATABASE|IDENTIFIED|BY|DEFAULT|IF|EXISTS|RENAME|FLUSH|PRIVILEGES|ALL|LIKE|JOIN|INNER|LEFT|UNION|DISTINCT|ORDER|GROUP|IN|IS|NOT|NULL|AS|WITH|OPTION|mysqldump|mysql)$/i;
+$('sl').oninput=u;u()})();</script><script>(function(){const K=/^(?:CREATE|ALTER|DROP|GRANT|REVOKE|SHOW|SELECT|FROM|WHERE|AND|OR|ON|TO|INSERT|UPDATE|DELETE|INTO|VALUES|SET|PREPARE|EXECUTE|USING|DEALLOCATE|EXPLAIN|INDEX|UNIQUE|USER|ROLE|TABLE|DATABASE|IDENTIFIED|BY|DEFAULT|IF|EXISTS|RENAME|FLUSH|PRIVILEGES|ALL|LIKE|JOIN|INNER|LEFT|UNION|DISTINCT|ORDER|GROUP|IN|IS|NOT|NULL|AS|WITH|OPTION|mysqldump|mysql|USE|SOURCE)$/i;
 const T=/(--\s.*|#.*)|('[^'\n]*'|"[^"\n]*")|(@?\w+)|([\s\S])/g;
 const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 document.querySelectorAll('pre').forEach(p=>{const t=p.textContent;let o='';t.replace(T,(m,c,s,w,x)=>{o+=c?'<span style="color:#8fa9b3;font-style:italic">'+E(c)+'</span>':s?'<span style="color:#f2c879">'+E(s)+'</span>':w?(/^\d+$/.test(w)?'<span style="color:#c9a7ff">'+w+'</span>':K.test(w)?'<span style="color:#6cc7ff;font-weight:600">'+w+'</span>':E(w)):E(x);return m});p.innerHTML=o})})();</script></body></html>

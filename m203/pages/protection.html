@@ -15,13 +15,23 @@ main{padding:1rem clamp(8px,2vw,32px) 3rem;display:flex;flex-direction:column;ga
 .acc{border:1px solid #d5dee4;border-radius:8px}.acc summary{cursor:pointer;font-weight:600;padding:.7rem 1rem}.acc>div{padding:0 1rem 1rem}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.duo>div{border-radius:6px;padding:.7rem}.non{background:#fff1f1}.oui{background:#defbe6}.duo pre{padding:.8rem;white-space:pre-wrap;margin-top:.4rem}
 .acc .acc{margin-top:.5rem}.clair{display:flex;flex-direction:column;gap:.7rem}
-@media(max-width:700px){.duo,.duo2{grid-template-columns:1fr}}</style></head><body><header><h1>Protéger une base de données</h1><p>Sauvegarde · utilisateurs · privilèges · rôles</p></header><main><section class="bloc"><div class="num">1. Règles de sécurité</div><div class="retenir"><b>À retenir</b><ul><li>Sauvegarder régulièrement la base.</li><li>Donner à chaque utilisateur le <b>minimum de droits</b>.</li><li>Utiliser des mots de passe forts et éviter les comptes partagés.</li><li>Chiffrer les échanges et mettre à jour le serveur.</li></ul></div><p>Protéger une base, c’est garantir sa confidentialité, son intégrité et sa disponibilité.</p></section><section class="bloc"><div class="num">2. Sauvegarde et restauration</div><div class="retenir"><b>À retenir</b><ul><li>Sauvegarde : <code>mysqldump</code>. Restauration : <code>mysql</code> avec <code>&lt;</code>.</li></ul></div><p>L’outil <code>mysqldump</code> crée un fichier SQL. Ces commandes se tapent dans le terminal, pas dans MySQL.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># Sauvegarder
-mysqldump -u root -p ofppt_glogiciels &gt; glogiciels.sql
+@media(max-width:700px){.duo,.duo2{grid-template-columns:1fr}}</style><style>.rolehead{margin-top:2em!important}.cl{margin-bottom:.2em}</style></head><body><header><h1>Protéger une base de données</h1><p>Sauvegarde · utilisateurs · privilèges · rôles</p></header><main><section class="bloc"><div class="num">1. Règles de sécurité</div><div class="retenir"><b>À retenir</b><ul><li>Sauvegarder régulièrement la base.</li><li>Donner à chaque utilisateur le <b>minimum de droits</b>.</li><li>Utiliser des mots de passe forts et éviter les comptes partagés.</li><li>Chiffrer les échanges et mettre à jour le serveur.</li></ul></div><p>Protéger une base, c’est garantir sa confidentialité, son intégrité et sa disponibilité.</p></section><section class="bloc"><div class="num">2. Sauvegarde et restauration</div>
+<div class="retenir"><b>À retenir</b><ul><li>Sauvegarde : <code>mysqldump</code> crée un fichier SQL.</li><li>Restauration : créer la base vide, puis importer le fichier, avec <code>mysql &lt;</code> ou avec <code>SOURCE</code>.</li></ul></div>
+<h3 class="subhead">Sauvegarder</h3><p>Commande à taper dans le terminal, pas dans MySQL.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># Sauvegarder la base dans un fichier SQL
+mysqldump -u root -p ofppt_glogiciels &gt; glogiciels.sql</pre></div>
+<h3 class="subhead">Restaurer : étape 1, créer la base vide</h3><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># Créer la base qui recevra les données
+mysql -u root -p -e "CREATE DATABASE ofppt_glogiciels"</pre></div>
+<h3 class="subhead">Restaurer : étape 2, importer le fichier (2 méthodes)</h3>
+<p><b>Méthode 1 : en une seule commande</b>, depuis le terminal. Elle s'exécute sans rien afficher. Ajoutez <code>-v</code> pour voir les instructions exécutées.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># Importer le fichier dans la base
+mysql -u root -p ofppt_glogiciels &lt; glogiciels.sql</pre></div>
+<p><b>Méthode 2 : en mode interactif</b>, depuis le client MySQL, en 3 étapes.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block"># 1. Se connecter
+mysql -u root -p
 
-# Restaurer : 1) créer la base vide
-mysql -u root -p -e "CREATE DATABASE ofppt_glogiciels"
-# 2) importer le fichier
-mysql -u root -p ofppt_glogiciels &lt; glogiciels.sql</pre></div></section><section class="bloc"><div class="num">3. Utilisateurs, privilèges et rôles</div><div class="clair"><h3 class="subhead">A. Gérer les utilisateurs</h3><p>Un compte s’écrit <code>'login'@'hôte'</code>. À la création, il n’a aucun droit sur les données.</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer
+-- 2. Choisir la base
+USE ofppt_glogiciels;
+
+-- 3. Exécuter le fichier SQL (chemin complet, avec des /)
+SOURCE D:/sauvegardes/glogiciels.sql;</pre></div><p>Dans les deux cas, la base doit exister avant l'import. Avec <code>SOURCE</code>, on voit chaque instruction s'exécuter et on garde la session ouverte pour vérifier le résultat.</p></section><section class="bloc"><div class="num">3. Utilisateurs, privilèges et rôles</div><div class="clair"><h3 class="subhead">A. Gérer les utilisateurs</h3><p>Un compte s’écrit <code>'login'@'hôte'</code>. À la création, il n’a aucun droit sur les données.</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer
 CREATE USER 'amina'@'localhost' IDENTIFIED BY 'Amina#2026';
 -- Changer le mot de passe
 ALTER USER 'amina'@'localhost' IDENTIFIED BY 'Nouveau#2026';
@@ -44,20 +54,35 @@ GRANT SELECT, INSERT ON ofppt_glogiciels.Developpeur TO 'karim'@'localhost';
 -- Vérifier
 SHOW GRANTS FOR 'karim'@'localhost';
 -- Retirer
-REVOKE INSERT ON ofppt_glogiciels.Developpeur FROM 'karim'@'localhost';</pre></div><h3 class="subhead">C. Gérer les rôles (MySQL 8)</h3><p>Un rôle est un groupe de privilèges : on le crée, on lui donne des droits, puis on l’attribue aux comptes.</p><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- 1. Créer le rôle
-CREATE ROLE 'chef_projet';
--- 2. Lui donner des privilèges
-GRANT SELECT, INSERT, UPDATE ON ofppt_glogiciels.* TO 'chef_projet';
--- 3. L'attribuer à un utilisateur
-GRANT 'chef_projet' TO 'karim'@'localhost';
--- 4. L'activer à chaque connexion
-SET DEFAULT ROLE 'chef_projet' TO 'karim'@'localhost';
+REVOKE INSERT ON ofppt_glogiciels.Developpeur FROM 'karim'@'localhost';</pre></div><h3 class="subhead rolehead">C. Les rôles : à quoi ça sert ?</h3><p>Un rôle est un <b>groupe de privilèges</b> à donner à plusieurs utilisateurs en une fois. Si les droits changent, on modifie le rôle une seule fois (MySQL 8).</p><h3 class="subhead rolehead">C1. Créer un rôle</h3><p>Astuce : terminez le nom par <code>_role</code> pour le distinguer d'un utilisateur.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer le rôle
+CREATE ROLE 'chef_projet_role';</pre></div><h3 class="subhead rolehead">C2. Ajouter des privilèges au rôle</h3><p>On utilise <code>GRANT</code> comme pour un utilisateur, mais en nommant le rôle.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Lecture et écriture sur toute la base
+GRANT SELECT, INSERT, UPDATE ON ofppt_glogiciels.* TO 'chef_projet_role';
+
+-- Vérifier les privilèges du rôle
+SHOW GRANTS FOR 'chef_projet_role';</pre></div><h3 class="subhead rolehead">C3. Accorder le rôle à plusieurs utilisateurs</h3><p>Le rôle est ensuite attribué à chaque utilisateur concerné.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créer les utilisateurs
+CREATE USER 'karim'@'localhost' IDENTIFIED BY 'Karim#2026';
+
+CREATE USER 'aya'@'localhost' IDENTIFIED BY 'Aya#2026';
+
+-- Accorder le rôle à plusieurs utilisateurs en une seule commande
+GRANT 'chef_projet_role' TO 'karim'@'localhost', 'aya'@'localhost';
+
+-- Activer le rôle à chaque connexion
+SET DEFAULT ROLE 'chef_projet_role' TO 'karim'@'localhost', 'aya'@'localhost';
+
+-- Vérifier (depuis la session de l'utilisateur)
+SELECT CURRENT_USER(), CURRENT_ROLE();</pre></div><h3 class="subhead rolehead">C4. Modifier les permissions du rôle</h3><p>On modifie le rôle : tous les utilisateurs qui l'ont sont concernés. Un utilisateur déjà connecté doit se reconnecter (ou refaire <code>SET ROLE</code>).</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Ajouter un privilège
+GRANT DELETE ON ofppt_glogiciels.* TO 'chef_projet_role';
+
+-- Retirer un privilège
+REVOKE INSERT ON ofppt_glogiciels.* FROM 'chef_projet_role';
+
 -- Vérifier
-SHOW GRANTS FOR 'karim'@'localhost' USING 'chef_projet';
--- Retirer le rôle, puis le supprimer
-REVOKE 'chef_projet' FROM 'karim'@'localhost';
--- Supprimer le rôle
-DROP ROLE 'chef_projet';</pre></div></div></section><section class="bloc"><div class="num">4. Exercices</div><h3 class="subhead">Étape 1 : Création d'utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créez un utilisateur nommé lecteur_dev avec un mot de passe "pass@123".
+SHOW GRANTS FOR 'chef_projet_role';</pre></div><h3 class="subhead rolehead">C5. Retirer le rôle ou le supprimer</h3><p>Retirer le rôle concerne un seul utilisateur. <code>DROP ROLE</code> supprime le rôle et le retire automatiquement à tous les utilisateurs : il n'est pas nécessaire de faire <code>REVOKE</code> avant.</p><div class="cl"><button class="btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Retirer le rôle à un utilisateur
+REVOKE 'chef_projet_role' FROM 'aya'@'localhost';
+
+-- Supprimer le rôle (il est retiré automatiquement à tous les utilisateurs)
+DROP ROLE 'chef_projet_role';</pre></div></div></section><section class="bloc"><div class="num">4. Exercices</div><h3 class="subhead">Étape 1 : Création d'utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- Créez un utilisateur nommé lecteur_dev avec un mot de passe "pass@123".
 -- Créez un utilisateur nommé gestionnaire_real avec un mot de passe "pass@123".
 -- Créez un utilisateur nommé employe_logiciel avec un mot de passe "pass@123".
 -- Créez un utilisateur nommé admin_global avec un mot de passe "pass@123".</pre></div><h3 class="subhead">Étape 2 : Attribution des privilèges aux utilisateurs</h3><div class="cl"><button class="btn btn--primary btn--compact" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=&gt;this.textContent='Copié')" type="button">Copier</button><pre class="code-block">-- donner à lecteur_dev uniquement le privilège SELECT sur la table Developpeur.
@@ -135,7 +160,7 @@ GRANT 'role_projet' TO 'manager_projet'@'localhost';
 SET DEFAULT ROLE 'role_projet' TO 'manager_projet'@'localhost';
 
 -- Afficher les privilèges
-SHOW GRANTS FOR 'lecteur1'@'localhost' USING 'role_lecteur';</pre></div></div></details><p>Rappel : sans <code>SET DEFAULT ROLE</code>, l’utilisateur doit exécuter <code>SET ROLE</code> après sa connexion. Un privilège sur des colonnes s’écrit <code>SELECT (col1, col2)</code>.</p></section></main><script></script><script>(function(){const K=/^(?:CREATE|ALTER|DROP|GRANT|REVOKE|SHOW|SELECT|FROM|WHERE|AND|OR|ON|TO|INSERT|UPDATE|DELETE|INTO|VALUES|SET|PREPARE|EXECUTE|USING|DEALLOCATE|EXPLAIN|INDEX|UNIQUE|USER|ROLE|TABLE|DATABASE|IDENTIFIED|BY|DEFAULT|IF|EXISTS|RENAME|FLUSH|PRIVILEGES|ALL|LIKE|JOIN|INNER|LEFT|UNION|DISTINCT|ORDER|GROUP|IN|IS|NOT|NULL|AS|WITH|OPTION|mysqldump|mysql)$/i;
+SHOW GRANTS FOR 'lecteur1'@'localhost' USING 'role_lecteur';</pre></div></div></details><p>Rappel : sans <code>SET DEFAULT ROLE</code>, l’utilisateur doit exécuter <code>SET ROLE</code> après sa connexion. Un privilège sur des colonnes s’écrit <code>SELECT (col1, col2)</code>.</p></section></main><script></script><script>(function(){const K=/^(?:CREATE|ALTER|DROP|GRANT|REVOKE|SHOW|SELECT|FROM|WHERE|AND|OR|ON|TO|INSERT|UPDATE|DELETE|INTO|VALUES|SET|PREPARE|EXECUTE|USING|DEALLOCATE|EXPLAIN|INDEX|UNIQUE|USER|ROLE|TABLE|DATABASE|IDENTIFIED|BY|DEFAULT|IF|EXISTS|RENAME|FLUSH|PRIVILEGES|ALL|LIKE|JOIN|INNER|LEFT|UNION|DISTINCT|ORDER|GROUP|IN|IS|NOT|NULL|AS|WITH|OPTION|mysqldump|mysql|USE|SOURCE)$/i;
 const T=/(--\s.*|#.*)|('[^'\n]*'|"[^"\n]*")|(@?\w+)|([\s\S])/g;
 const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 document.querySelectorAll('pre').forEach(p=>{const t=p.textContent;let o='';t.replace(T,(m,c,s,w,x)=>{o+=c?'<span style="color:#8fa9b3;font-style:italic">'+E(c)+'</span>':s?'<span style="color:#f2c879">'+E(s)+'</span>':w?(/^\d+$/.test(w)?'<span style="color:#c9a7ff">'+w+'</span>':K.test(w)?'<span style="color:#6cc7ff;font-weight:600">'+w+'</span>':E(w)):E(x);return m});p.innerHTML=o})})();</script></body></html>
