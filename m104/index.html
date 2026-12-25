@@ -32,6 +32,15 @@ section{display:none}section.show{display:block;width:100%;overflow-x:auto;anima
 .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px;box-shadow:var(--shadow)}
 .it h3{margin:0 0 8px;font:500 18px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;color:var(--acc)}
 .it p{margin:4px 0}.it b{font-weight:600}
+.band{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:26px 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);border-left:5px solid;font:700 13px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;letter-spacing:.04em}
+.band b{font-weight:700;text-transform:uppercase}
+.band b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:1px}
+.band span{font-weight:500;font-size:12px;letter-spacing:0;color:var(--mut)}
+.band.p{color:var(--acc);border-left-color:var(--acc);background:#0b6e6e10}
+.band.c{color:#6d28d9;border-left-color:#7c3aed;background:#7c3aed10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band.p{background:#3fc1b518}:root:not([data-theme="light"]) .band.c{color:#c4b5fd;border-left-color:#a78bfa;background:#a78bfa1a}}
+:root[data-theme="dark"] .band.p{background:#3fc1b518}
+:root[data-theme="dark"] .band.c{color:#c4b5fd;border-left-color:#a78bfa;background:#a78bfa1a}
 .cb{position:relative;margin:10px 0}
 .cb pre{margin:0;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
 .cb button{position:absolute;top:6px;right:6px;background:#334155;color:#e2e8f0;border:0;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
@@ -848,33 +857,522 @@ build:v=>({css:'p{font-family:'+v.f+';font-size:'+v.s+'px;font-weight:'+v.w+';fo
 </tbody>
 </table>
 </div></div>`},
-{id:'po',t:'10. Positionnement',l:'Disposer les éléments dans la page.',items:[
-{t:'display: flex (Flexbox)',r:'Aligne les éléments sur une ligne ou une colonne, avec espacement et alignement simples.',u:'Menus, cartes côte à côte, centrage. Remplace les anciens float et tableaux de mise en page.',c:`<style>
-.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.row div { background: #0b6e6e; color: #fff; padding: 12px; }
+{id:'po',t:'10. Flexbox',l:'Flexbox (display: flex) aligne et répartit les éléments d’un conteneur sur une ligne ou une colonne : centrage, espacement, colonnes et retour à la ligne automatiques. C’est l’outil moderne pour les menus, les cartes et les mises en page adaptatives.',items:[
+{band:'Propriétés du parent (conteneur)',bs:'display: flex · flex-direction · justify-content · align-items · flex-wrap · gap',bk:'p',t:'Le conteneur et les axes : display: flex',r:'On met display: flex sur le parent (le conteneur) : ses enfants directs deviennent des éléments flex et se rangent le long de l’axe principal (main axis). flex-direction choisit cet axe : en ligne (row, par défaut) ou en colonne (column). L’axe secondaire (cross axis) est toujours perpendiculaire à l’axe principal. En row, l’axe principal est horizontal (axe X) et l’axe secondaire vertical (axe Y) ; en column, c’est l’inverse : l’axe principal devient vertical (axe Y) et l’axe secondaire horizontal (axe X).',u:'Change flex-direction et gap : les cartes de l’application (Tâches, Messages, Agenda) se réorganisent. Les flèches montrent l’axe principal (main axis) et l’axe secondaire (cross axis) : en row le principal est sur X, en column il passe sur Y.',n:1,c:'',L:{h:314,grid:1,controls:[{k:'dir',label:'flex-direction',type:'select',opts:['row','row-reverse','column','column-reverse'],v:'row'},{k:'gap',label:'gap',type:'range',min:0,max:20,v:12,u:'px'}],
+build:v=>{const col=v.dir.indexOf('column')===0,rev=v.dir.indexOf('reverse')>0,mainCls=(col?'v':'h')+(rev?' rev':''),crossCls=col?'h':'v';return{css:`.parent {
+  position: relative;
+  display: flex;
+  flex-direction: ${v.dir};
+  gap: ${v.gap}px;
+  align-items: center;
+  justify-content: flex-start;
+  height: 300px;
+  box-sizing: border-box;
+  padding: 12px 36px 40px 12px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 9px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.card.taches { background: #0b6e6e; }
+.card.messages { background: #7c3aed; }
+.card.agenda { background: #0e7490; }
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.axes { position: absolute; inset: 0; pointer-events: none; color: #0b6e6e; }
+.axe { position: absolute; }
+.axe::before { content: ""; position: absolute; background: currentColor; border-radius: 2px; }
+.axe::after { content: ""; position: absolute; width: 0; height: 0; border: 5px solid transparent; }
+.axe b { position: absolute; font: 700 10px/1 sans-serif; white-space: nowrap; color: #0b6e6e; }
+.axe i { font-style: normal; font-weight: 500; opacity: .72; }
+.axe.h { height: 2px; }
+.axe.h::before { inset: 0; }
+.axe.h::after { top: 50%; right: -2px; transform: translateY(-50%); border-left: 7px solid currentColor; border-top-width: 5px; border-bottom-width: 5px; border-right: 0; }
+.axe.h.rev::after { right: auto; left: -2px; border-left: 0; border-right: 7px solid currentColor; }
+.axe.h b { left: 50%; bottom: 6px; transform: translateX(-50%); }
+.axe.v { width: 2px; }
+.axe.v::before { inset: 0; }
+.axe.v::after { left: 50%; bottom: -2px; transform: translateX(-50%); border-top: 7px solid currentColor; border-left-width: 5px; border-right-width: 5px; border-bottom: 0; }
+.axe.v.rev::after { bottom: auto; top: -2px; border-top: 0; border-bottom: 7px solid currentColor; }
+.axe.v b { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-90deg); background: #f3f9f9; padding: 3px 6px; border-radius: 4px; }
+.axe.v.rev b { transform: translate(-50%, -50%) rotate(90deg); }
+.axe.main.h, .axe.cross.h { left: 12px; right: 12px; bottom: 16px; }
+.axe.main.v, .axe.cross.v { top: 12px; bottom: 44px; right: 17px; }`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+  <div class="axes" aria-hidden="true">
+    <span class="axe main ${mainCls}"><b>axe principal <i>(main axis)</i> · axe ${col?'Y':'X'}</b></span>
+    <span class="axe cross ${crossCls}"><b>axe secondaire <i>(cross axis)</i> · axe ${col?'X':'Y'}</b></span>
+  </div>
+</div>`,code:`<style>
+.parent {
+  display: flex;
+  flex-direction: ${v.dir};
+  gap: ${v.gap}px;
+  align-items: center;
+}
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches { background: #0b6e6e; }
+.messages { background: #7c3aed; }
+.agenda { background: #0e7490; }
 <\/style>
-<div class="row">
-  <div>1<\/div>
-  <div>2<\/div>
-  <div>3<\/div>
-<\/div>`},
-{t:'display: grid',r:'Dispose les éléments en lignes et colonnes (mise en page 2D).',u:'Galeries, structure globale de page.',c:`<style>
-.g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.g div { background: #7c3aed; color: #fff; padding: 12px; }
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`}}}},
+{t:'justify-content : répartir sur l’axe principal',r:'Place les éléments le long de l’axe principal (horizontal, axe X — la flèche du bas) : flex-start (début, défaut), flex-end (fin), center (centré), space-between (collés aux extrémités), space-around (espace autour de chaque élément) ou space-evenly (espaces égaux partout).',u:'Essaie les 6 valeurs et observe la différence entre space-between, space-around et space-evenly sur les cartes Tâches, Messages et Agenda.',n:1,c:'',L:{h:180,grid:1,controls:[{k:'j',label:'justify-content',type:'select',opts:['flex-start','flex-end','center','space-between','space-around','space-evenly'],v:'flex-start'}],
+build:v=>({css:`.parent {
+  position: relative;
+  display: flex;
+  justify-content: ${v.j};
+  gap: 8px;
+  align-items: center;
+  height: 170px;
+  box-sizing: border-box;
+  padding: 12px 12px 40px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 9px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.card.taches { background: #0b6e6e; }
+.card.messages { background: #7c3aed; }
+.card.agenda { background: #0e7490; }
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.axes { position: absolute; inset: 0; pointer-events: none; color: #0b6e6e; }
+.axe { position: absolute; }
+.axe::before { content: ""; position: absolute; background: currentColor; border-radius: 2px; }
+.axe::after { content: ""; position: absolute; width: 0; height: 0; border: 5px solid transparent; }
+.axe b { position: absolute; font: 700 10px/1 sans-serif; white-space: nowrap; color: #0b6e6e; }
+.axe i { font-style: normal; font-weight: 500; opacity: .72; }
+.axe.h { left: 12px; right: 12px; bottom: 16px; height: 2px; }
+.axe.h::before { inset: 0; }
+.axe.h::after { top: 50%; right: -2px; transform: translateY(-50%); border-left: 7px solid currentColor; border-top-width: 5px; border-bottom-width: 5px; border-right: 0; }
+.axe.h b { left: 50%; bottom: 6px; transform: translateX(-50%); }`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+  <div class="axes" aria-hidden="true">
+    <span class="axe main h"><b>axe principal <i>(main axis)</i> · axe X</b></span>
+  </div>
+</div>`,code:`<style>
+.parent {
+  display: flex;
+  justify-content: ${v.j};
+  gap: 8px;
+  align-items: center;
+}
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches { background: #0b6e6e; }
+.messages { background: #7c3aed; }
+.agenda { background: #0e7490; }
 <\/style>
-<div class="g">
-  <div>1<\/div>
-  <div>2<\/div>
-  <div>3<\/div>
-  <div>4<\/div>
-<\/div>`},
-{t:'position: relative / absolute / fixed / sticky',r:'Retire ou décale un élément du flux normal.',u:'Badges (absolute dans un parent relative), menu collé en haut (sticky/fixed).',c:`<style>
-.p { position: relative; background: #eee; height: 70px; }
-.b { position: absolute; top: 6px; right: 6px; background: red; color: #fff; padding: 2px 8px; }
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'align-items : aligner sur l’axe secondaire',r:'Aligne les éléments sur l’axe secondaire (vertical, axe Y — la flèche de droite), perpendiculaire à l’axe principal : stretch (étire sur toute la hauteur, défaut), flex-start (haut), center (milieu), flex-end (bas) ou baseline (aligne le bas du texte).',u:'Les 3 cartes n’ont pas la même hauteur (la carte Messages affiche un grand « 2 ») : change align-items pour voir comment elles se placent dans le conteneur.',n:1,c:'',L:{h:198,grid:1,controls:[{k:'a',label:'align-items',type:'select',opts:['stretch','flex-start','center','flex-end','baseline'],v:'stretch'}],
+build:v=>({css:`.parent {
+  position: relative;
+  display: flex;
+  align-items: ${v.a};
+  gap: 8px;
+  height: 188px;
+  box-sizing: border-box;
+  padding: 12px 36px 12px 12px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 9px 9px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.card.taches { background: #0b6e6e; }
+.card.messages { background: #7c3aed; }
+.card.agenda { background: #0e7490; }
+.parent .card b { display: block; font-size: 28px; line-height: 1; }
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.axes { position: absolute; inset: 0; pointer-events: none; color: #0b6e6e; }
+.axe { position: absolute; }
+.axe::before { content: ""; position: absolute; background: currentColor; border-radius: 2px; }
+.axe::after { content: ""; position: absolute; width: 0; height: 0; border: 5px solid transparent; }
+.axe b { position: absolute; font: 700 10px/1 sans-serif; white-space: nowrap; color: #0b6e6e; }
+.axe i { font-style: normal; font-weight: 500; opacity: .72; }
+.axe.v { top: 12px; bottom: 12px; right: 17px; width: 2px; }
+.axe.v::before { inset: 0; }
+.axe.v::after { left: 50%; bottom: -2px; transform: translateX(-50%); border-top: 7px solid currentColor; border-left-width: 5px; border-right-width: 5px; border-bottom: 0; }
+.axe.v b { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-90deg); background: #f3f9f9; padding: 3px 6px; border-radius: 4px; }`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages"><b>2</b><small>messages<br>non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+  <div class="axes" aria-hidden="true">
+    <span class="axe cross v"><b>axe secondaire <i>(cross axis)</i> · axe Y</b></span>
+  </div>
+</div>`,code:`<style>
+.parent {
+  display: flex;
+  align-items: ${v.a};
+  gap: 8px;
+  height: 188px;
+}
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches { background: #0b6e6e; }
+.messages { background: #7c3aed; }
+.agenda { background: #0e7490; }
 <\/style>
-<div class="p">
-  Carte
-  <span class="b">Nouveau<\/span>
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages"><b>2</b><small>messages non lus</small></div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'flex-wrap et gap : passer à la ligne automatiquement',r:'Par défaut (nowrap), tout reste sur une seule ligne, quitte à déborder. flex-wrap: wrap autorise le retour à la ligne quand la place manque ; wrap-reverse inverse les lignes. gap règle l’espace entre les éléments.',u:'Choisis wrap puis réduis la largeur de la fenêtre : les cartes de l’application passent seules à la ligne. C’est la base d’une galerie ou de cartes responsive.',n:1,c:'',L:{controls:[{k:'w',label:'flex-wrap',type:'select',opts:['nowrap','wrap','wrap-reverse'],v:'wrap'},{k:'gap',label:'gap',type:'range',min:0,max:30,v:10,u:'px'}],
+build:v=>({css:`.parent {
+  display: flex;
+  flex-wrap: ${v.w};
+  gap: ${v.gap}px;
+  padding: 14px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+  overflow: auto;
+}
+.parent .card {
+  flex: 0 0 86px;
+  background: #0b6e6e;
+  color: #fff;
+  padding: 8px 6px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.parent .card:nth-child(3n+2) { background: #7c3aed; }
+.parent .card:nth-child(3n) { background: #0e7490; }
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}`,html:`<div class="parent">
+  <div class="card">Tâches<small>3 à faire</small></div>
+  <div class="card">Messages<small>2 non lus</small></div>
+  <div class="card">Agenda<small>14h00</small></div>
+  <div class="card">Notes<small>5 idées</small></div>
+  <div class="card">Fichiers<small>12 documents</small></div>
+  <div class="card">Équipe<small>4 membres</small></div>
+  <div class="card">Profil<small>Mon compte</small></div>
+  <div class="card">Réglages<small>Sécurité</small></div>
+</div>`,code:`<style>
+.parent {
+  display: flex;
+  flex-wrap: ${v.w};
+  gap: ${v.gap}px;
+}
+.parent div {
+  flex: 0 0 86px;
+  background: #0b6e6e;
+  color: #fff;
+  padding: 8px 6px;
+  border-radius: 8px;
+  text-align: center;
+}
+<\/style>
+<div class="parent">
+  <div>Tâches</div>
+  <div>Messages</div>
+  <div>Agenda</div>
+  <div>Notes</div>
+  <div>Fichiers</div>
+  <div>Équipe</div>
+  <div>Profil</div>
+  <div>Réglages</div>
+</div>`})}},
+{band:'Propriétés des enfants (éléments flex)',bs:'flex-grow · flex-shrink · flex-basis · order · align-self',bk:'c',t:'flex-grow : partager l’espace libre',r:'flex-grow (0 par défaut) indique combien de parts de l’espace libre un enfant prend. Avec 1, 1 et 1, les trois cartes se partagent la place à parts égales ; avec 2, 1 et 0, Tâches prend deux fois plus que Messages et Agenda garde sa taille.',u:'Déplace les curseurs : plus la valeur est grande, plus la carte correspondante s’élargit pour occuper la place restante.',n:1,c:'',L:{grid:1,controls:[{k:'a',label:'Tâches',type:'range',min:0,max:4,v:1},{k:'b',label:'Messages',type:'range',min:0,max:4,v:1},{k:'c',label:'Agenda',type:'range',min:0,max:4,v:1}],
+build:v=>({css:`.parent {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.taches { flex-grow: ${v.a}; background: #0b6e6e; }
+.messages { flex-grow: ${v.b}; background: #7c3aed; }
+.agenda { flex-grow: ${v.c}; background: #0e7490; }`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+</div>`,code:`<style>
+.parent { display: flex; gap: 10px; }
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches { flex-grow: ${v.a}; background: #0b6e6e; }
+.messages { flex-grow: ${v.b}; background: #7c3aed; }
+.agenda { flex-grow: ${v.c}; background: #0e7490; }
+<\/style>
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'order : changer l’ordre d’affichage',r:'order (0 par défaut) réordonne les enfants sans modifier le HTML : le plus petit nombre passe en premier. Les valeurs négatives sont acceptées. Très utile pour adapter l’ordre des blocs sur mobile.',u:'Change les valeurs : la carte Agenda peut passer devant Tâches, sans toucher au code HTML.',n:1,c:'',L:{grid:1,controls:[{k:'a',label:'order Tâches',type:'select',opts:['-1','0','1','2','3'],v:'0'},{k:'b',label:'order Messages',type:'select',opts:['-1','0','1','2','3'],v:'0'},{k:'c',label:'order Agenda',type:'select',opts:['-1','0','1','2','3'],v:'0'}],
+build:v=>({css:`.parent {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.taches { order: ${v.a}; background: #0b6e6e; }
+.messages { order: ${v.b}; background: #7c3aed; }
+.agenda { order: ${v.c}; background: #0e7490; }`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+</div>`,code:`<style>
+.parent { display: flex; gap: 10px; }
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches { order: ${v.a}; background: #0b6e6e; }
+.messages { order: ${v.b}; background: #7c3aed; }
+.agenda { order: ${v.c}; background: #0e7490; }
+<\/style>
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'align-self : un enfant différent des autres',r:'align-self s’applique à un seul enfant et remplace align-items du parent pour cet élément sur l’axe secondaire : auto (suit le parent), flex-start, center, flex-end ou stretch.',u:'Le parent aligne ses cartes en haut (flex-start) : change align-self de la carte Messages pour la déplacer toute seule.',n:1,c:'',L:{h:190,grid:1,controls:[{k:'s',label:'align-self Messages',type:'select',opts:['auto','flex-start','center','flex-end','stretch'],v:'auto'}],
+build:v=>({css:`.parent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  height: 178px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.taches { background: #0b6e6e; }
+.agenda { background: #0e7490; }
+.messages {
+  background: #7c3aed;
+  align-self: ${v.s};
+}`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+</div>`,code:`<style>
+.parent { display: flex; align-items: flex-start; height: 178px; }
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.messages { align-self: ${v.s}; background: #7c3aed; }
+<\/style>
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'Raccourci flex : grow, shrink et basis',r:'Le raccourci flex réunit trois réglages dans cet ordre : flex: grow shrink basis. Avec flex: 1 1 180px : grow = 1 (la carte partage l’espace libre), shrink = 1 (elle peut rétrécir si la place manque) et basis = 180px (sa taille de départ). Ainsi flex: 1 équivaut à flex: 1 1 0 (toutes les cartes à parts égales).',u:'Règle grow, shrink et basis de la carte Messages : le code affiche flex: grow shrink basis. C’est ce raccourci (flex: 1 1 180px) qui est utilisé dans l’exemple pratique ci-dessous.',n:1,c:'',L:{grid:1,controls:[{k:'g',label:'grow',type:'range',min:0,max:3,v:1},{k:'s',label:'shrink',type:'range',min:0,max:3,v:1},{k:'b',label:'basis',type:'select',opts:['80px','140px','220px','300px'],v:'140px'}],
+build:v=>({css:`.parent {
+  display: flex;
+  gap: 10px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 2px dashed #0b6e6e;
+  border-radius: 10px;
+  background: #ffffffb3;
+  overflow: auto;
+}
+.parent .card {
+  color: #fff;
+  padding: 8px 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.parent small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: .88;
+}
+.taches { background: #0b6e6e; }
+.agenda { background: #0e7490; }
+.taches, .agenda { flex: 1 1 140px; }
+.messages {
+  background: #7c3aed;
+  flex: ${v.g} ${v.s} ${v.b};
+}`,html:`<div class="parent">
+  <div class="card taches">Tâches<small>3 à faire</small></div>
+  <div class="card messages">Messages<small>2 non lus</small></div>
+  <div class="card agenda">Agenda<small>14h00</small></div>
+</div>`,code:`<style>
+.parent { display: flex; gap: 10px; max-width: 460px; }
+.parent div { color: #fff; padding: 8px 10px; border-radius: 8px; }
+.taches, .agenda { flex: 1 1 140px; }
+.taches { background: #0b6e6e; }
+.agenda { background: #0e7490; }
+.messages {
+  flex: ${v.g} ${v.s} ${v.b}; /* grow shrink basis */
+  background: #7c3aed;
+}
+<\/style>
+<div class="parent">
+  <div class="taches">Tâches</div>
+  <div class="messages">Messages</div>
+  <div class="agenda">Agenda</div>
+</div>`})}},
+{t:'Cas pratique : menu + cartes responsive',r:'Deux usages courants : une barre de navigation (display: flex + justify-content: space-between + align-items: center) et des cartes qui passent à la ligne (flex-wrap: wrap + flex: 1 1 180px). Pour chaque carte, flex: 1 1 180px signifie grow = 1, shrink = 1 et basis = 180px : elle démarre à 180px, peut rétrécir et se partager l’espace libre.',u:'Modifie le code ci-dessous : essaie justify-content: center, flex-wrap: nowrap ou change les valeurs de flex (ex. flex: 2 1 220px). Le résultat se met à jour pendant que tu tapes.',n:1,c:'',E:`<style>
+  .menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: #0b6e6e;
+    color: #fff;
+    border-radius: 10px;
+  }
+  .menu ul {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cartes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .carte {
+    /* flex: grow shrink basis = 180px de départ, peut grandir et rétrécir */
+    flex: 1 1 180px;
+    padding: 14px;
+    background: #e8f1f1;
+    border: 1px solid #b6d3d3;
+    border-radius: 10px;
+  }
+  .carte h3 { margin: 0 0 6px; font-size: 16px; color: #0b6e6e; }
+  .carte p { margin: 0; font-size: 14px; }
+<\/style>
+<nav class="menu">
+  <strong>Mon site<\/strong>
+  <ul>
+    <li>Accueil<\/li>
+    <li>Services<\/li>
+    <li>Contact<\/li>
+  <\/ul>
+<\/nav>
+<div class="cartes">
+  <div class="carte">
+    <h3>Site vitrine<\/h3>
+    <p>Présente ton activité et tes coordonnées.<\/p>
+  <\/div>
+  <div class="carte">
+    <h3>Boutique en ligne<\/h3>
+    <p>Vends tes produits et gère les commandes.<\/p>
+  <\/div>
+  <div class="carte">
+    <h3>Formation<\/h3>
+    <p>Inscris des stagiaires et partage le programme.<\/p>
+  <\/div>
 <\/div>`}]},
 {id:'rs',t:'11. Responsive',l:'Adapter la page à l’écran (mobile, tablette, PC).',items:[
 {t:'@media (max-width: …)',r:'Applique des styles seulement si l’écran respecte une condition. Nécessite la balise meta viewport.',u:'Approche mobile-first : on style d’abord le mobile, puis on ajoute min-width.',c:`<style>
@@ -1091,9 +1589,9 @@ D.find(s=>s.id==='tp').items.push(
 {t:'Bilan : ce que Bootstrap remplace',r:'Compare tes fichiers des étapes 3, 4 et 5 : le même résultat avec beaucoup moins de CSS écrit à la main.',u:'Redimensionne la fenêtre sur l’étape 5 : la grille et le menu burger réagissent sans media query personnelle.',xh:['Ton CSS (étapes 3 et 4)','Bootstrap (étape 5)'],x:[['display: flex et flex: 3 / flex: 1','row et col-md-8 / col-md-4'],['@media (max-width: 768px)','Préfixe md des classes : col-md-*, navbar-expand-md'],['Menu en ligne puis en colonne','navbar, navbar-expand-md, navbar-toggler (menu burger)'],['Bordure, padding et marge des articles','card, card-body, mb-3'],['Couleurs blue, white','bg-primary, text-white, navbar-dark'],['Style des champs de formulaire','form-control, form-label, btn btn-primary']],n:1,c:''}
 );
 })();
-const PG={"c1":"presentation","c2":"integration","c3":"couleurs","c4":"unites-mesure","c5":"positions","c6":"fonts","c7":"selecteurs-simples","c8":"selecteurs-complexes","c9":"pseudo-classes","c10":"selecteurs","ty":"typographie","bd":"bordures-ombres","mp":"marges-padding","ic":"images-css"};
+const PG={"c1":"presentation","c2":"integration","c3":"couleurs","c4":"unites-mesure","c5":"positions","c6":"fonts","c7":"selecteurs-simples","c8":"selecteurs-complexes","c9":"pseudo-classes","c10":"selecteurs","ty":"typographie","bd":"bordures-ombres","mp":"marges-padding","ic":"images-css","po":"flexbox"};
 function itemEl(i){const it=document.createElement('div');it.className='it';it.innerHTML='<h3>'+esc(i.t)+'<\/h3><p><b>À quoi ça sert :<\/b> '+esc(i.r)+'<\/p>'+(i.u?'<p><b>En pratique :<\/b> '+esc(i.u)+'<\/p>':'');
-  if(i.L)it.appendChild(liveW(i.L));else if(i.E)it.appendChild(edW(i.E));else if(i.c!=='')it.appendChild(cb(i.c));if(i.w)it.insertAdjacentHTML('beforeend','<div class="note">'+i.w+'<\/div>');if(i.x){it.insertAdjacentHTML('beforeend','<div class="res">Explication ligne par ligne<\/div>');const t=document.createElement('table');t.className='ob';t.innerHTML='<tr><th>'+(i.xh?i.xh[0]:'Ligne')+'<\/th><th>'+(i.xh?i.xh[1]:'Rôle')+'<\/th><\/tr>'+i.x.map(r=>'<tr><td><code>'+esc(r[0])+'<\/code><\/td><td>'+esc(r[1])+'<\/td><\/tr>').join('');it.appendChild(t)}if(i.n===4)it.insertAdjacentHTML('beforeend','<div class="note">Le résultat s’affiche quand tu ouvres ce fichier index.html depuis ton dossier de travail, avec les dossiers images/ et data/ à côté (voir « Où ranger les fichiers ? »). Sur la version en ligne ces fichiers n’existent pas : l’exemple y apparaît vide.<\/div>');if(!i.n||i.n===4){it.insertAdjacentHTML('beforeend','<div class="res">Résultat<\/div>');it.appendChild(i.d?direct(i.c):res(i.c))}return it}
+  if(i.L)it.appendChild(liveW(i.L));else if(i.E)it.appendChild(edW(i.E));else if(i.c!=='')it.appendChild(cb(i.c));if(i.w)it.insertAdjacentHTML('beforeend','<div class="note">'+i.w+'<\/div>');if(i.x){it.insertAdjacentHTML('beforeend','<div class="res">Explication ligne par ligne<\/div>');const t=document.createElement('table');t.className='ob';t.innerHTML='<tr><th>'+(i.xh?i.xh[0]:'Ligne')+'<\/th><th>'+(i.xh?i.xh[1]:'Rôle')+'<\/th><\/tr>'+i.x.map(r=>'<tr><td><code>'+esc(r[0])+'<\/code><\/td><td>'+esc(r[1])+'<\/td><\/tr>').join('');it.appendChild(t)}if(i.n===4)it.insertAdjacentHTML('beforeend','<div class="note">Le résultat s’affiche quand tu ouvres ce fichier index.html depuis ton dossier de travail, avec les dossiers images/ et data/ à côté (voir « Où ranger les fichiers ? »). Sur la version en ligne ces fichiers n’existent pas : l’exemple y apparaît vide.<\/div>');if(!i.n||i.n===4){it.insertAdjacentHTML('beforeend','<div class="res">Résultat<\/div>');it.appendChild(i.d?direct(i.c):res(i.c))}if(!i.band)return it;const fr=document.createDocumentFragment(),bd=document.createElement('div');bd.className='band '+(i.bk==='c'?'c':'p');const bh=document.createElement('b');bh.textContent=i.band;bd.append(bh);if(i.bs){const bsp=document.createElement('span');bsp.textContent=i.bs;bd.append(bsp)}fr.append(bd,it);return fr}
 const app=document.getElementById('app'),menu=document.getElementById('menu');
 D.forEach(s=>{
  if(s.id==='c10')[
